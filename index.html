@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首頁｜MOTO WORLD 機車圖鑑</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body class="pg-index">
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"></span>
+      <span class="logo-text">MOTO WORLD<small>機車圖鑑</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="index.html" class="active">首頁</a></li>
+      <li><a href="basic.html">1.1 基本功能</a></li>
+      <li><a href="layout.html">2.1 Div圖層切版</a></li>
+      <li><a href="accordion.html">3.1 Accordion</a></li>
+      <li><a href="tabs.html">3.2 Tabs</a></li>
+      <li><a href="effects.html">4.1 行為面板：效果</a></li>
+      <li><a href="showhide.html">4.2 行為面板：顯示隱藏</a></li>
+      <li><a href="carousel.html">5.1 特效功能</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">MOTORCYCLE GUIDE</div>
+    <h1>兩個輪子，<br><span>到處都去得了</span></h1>
+    <p>台灣有超過一千四百萬輛機車，幾乎每個人都騎過、坐過。這個網站介紹機車的種類、構造、歷史，還有台灣獨有的機車文化。</p>
+    <a class="btn" href="#menu">開始逛 ↓</a>
+    <span class="music-box">
+      <span>背景音樂</span>
+      <audio id="bgm" src="music/bgm.mp3" autoplay loop controls></audio>
+    </span>
+    <div class="who">數位多媒體設計系 一年級 A 班<br>學號：1155448006　姓名：曹原彰</div>
+  </div>
+</section>
+<section class="section" id="menu">
+  <div class="wrap">
+    <h2>網站選單</h2>
+    <div class="menu-grid">
+    <a class="menu-card" href="basic.html">
+      <img src="images/t-naked.jpg" alt="車種總覽">
+      <div class="txt"><div class="num">1.1 基本功能</div><h3>車種總覽</h3><p>速克達、檔車、街車、跑車、越野車、復古車，一張表看懂六大車種。</p></div>
+    </a>
+    <a class="menu-card" href="layout.html">
+      <img src="images/p-engine.jpg" alt="機車構造">
+      <div class="txt"><div class="num">2.1 Div圖層切版</div><h3>機車構造</h3><p>引擎、輪胎、碟煞、儀表……九個零件拆開來看。</p></div>
+    </a>
+    <a class="menu-card" href="accordion.html">
+      <img src="images/h-1946.jpg" alt="機車發展史">
+      <div class="txt"><div class="num">3.1 Accordion</div><h3>機車發展史</h3><p>從 1885 年的木頭機車，到今天的電動機車。</p></div>
+    </a>
+    <a class="menu-card" href="tabs.html">
+      <img src="images/c-waterfall.jpg" alt="台灣機車文化">
+      <div class="txt"><div class="num">3.2 Tabs</div><h3>台灣機車文化</h3><p>機車瀑布、兩段式左轉、機車環島，台灣街頭的日常。</p></div>
+    </a>
+    <a class="menu-card" href="effects.html">
+      <img src="images/t-dirt.jpg" alt="特效展示">
+      <div class="txt"><div class="num">4.1 行為面板：效果</div><h3>特效展示</h3><p>Fade、Bounce、Scale、Fold、Blind、Shake 六種效果。</p></div>
+    </a>
+    <a class="menu-card" href="showhide.html">
+      <img src="images/g-helmet.jpg" alt="安全裝備">
+      <div class="txt"><div class="num">4.2 行為面板：顯示隱藏</div><h3>安全裝備</h3><p>安全帽、防摔衣、手套，點按鈕顯示或隱藏。</p></div>
+    </a>
+    <a class="menu-card" href="carousel.html">
+      <img src="images/r-1.jpg" alt="騎車去旅行">
+      <div class="txt"><div class="num">5.1 特效功能</div><h3>騎車去旅行</h3><p>五張騎車風景照片自動輪播。</p></div>
+    </a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <small>MOTO WORLD 機車圖鑑｜網頁設計期末作業｜數媒1A 1155448006 曹原彰</small>
+    <div class="btns"><a class="btn ghost" href="basic.html">下一頁：1.1 基本功能</a><a class="btn ghost" href="#top">回頁首 ↑</a></div>
+  </div>
+</footer>
+<script>
+// 瀏覽器會擋自動播放：第一次點擊頁面時再開始播放背景音樂
+(function () {
+  var bgm = document.getElementById('bgm');
+  bgm.volume = 0.5;
+  var p = bgm.play();
+  if (p && p.catch) {
+    p.catch(function () {
+      document.addEventListener('click', function start() {
+        bgm.play();
+        document.removeEventListener('click', start);
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

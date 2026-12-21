@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>騎車去旅行｜MOTO WORLD 機車圖鑑</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body class="pg-carousel">
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"></span>
+      <span class="logo-text">MOTO WORLD<small>機車圖鑑</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="basic.html">1.1 基本功能</a></li>
+      <li><a href="layout.html">2.1 Div圖層切版</a></li>
+      <li><a href="accordion.html">3.1 Accordion</a></li>
+      <li><a href="tabs.html">3.2 Tabs</a></li>
+      <li><a href="effects.html">4.1 行為面板：效果</a></li>
+      <li><a href="showhide.html">4.2 行為面板：顯示隱藏</a></li>
+      <li><a href="carousel.html" class="active">5.1 特效功能</a></li>
+    </ul>
+  </div>
+</header>
+<main class="wrap">
+<div class="page-head">
+  <div class="no">5.1 特效功能：旋轉木馬圖片播放</div>
+  <h1>騎車去旅行</h1>
+  <p>五張圖片每 4 秒自動輪播，滑鼠移上去會暫停；也可以按左右箭頭、下方圓點或縮圖切換。</p>
+</div>
+<section class="section">
+<div class="carousel" id="carousel">
+  <div class="slide on">
+    <img src="images/r-1.jpg" alt="海岸公路">
+    <div class="cap"><div class="num">01 / 05</div><h3>海岸公路</h3><p>沿著海岸線騎，一邊是山、一邊是海，台 11 線就是這種風景。</p></div>
+  </div>
+  <div class="slide">
+    <img src="images/r-2.jpg" alt="山路彎道">
+    <div class="cap"><div class="num">02 / 05</div><h3>山路彎道</h3><p>一個接一個的彎道，是街車和跑車最愛的路線，記得放慢速度、不壓車道線。</p></div>
+  </div>
+  <div class="slide">
+    <img src="images/r-3.jpg" alt="夕陽下的歸途">
+    <div class="cap"><div class="num">03 / 05</div><h3>夕陽下的歸途</h3><p>騎了一整天，太陽下山時的光線最漂亮，也是最該小心的時段。</p></div>
+  </div>
+  <div class="slide">
+    <img src="images/r-4.jpg" alt="賽道體驗">
+    <div class="cap"><div class="num">04 / 05</div><h3>賽道體驗</h3><p>想體驗速度就去賽道，有專業的安全規範，比在一般道路上飆車安全得多。</p></div>
+  </div>
+  <div class="slide">
+    <img src="images/r-5.jpg" alt="長途旅行">
+    <div class="cap"><div class="num">05 / 05</div><h3>長途旅行</h3><p>把行李綁上後座，一台機車就能帶你走完整趟旅程。</p></div>
+  </div>
+  <button class="arrow prev" type="button" aria-label="上一張">‹</button>
+  <button class="arrow next" type="button" aria-label="下一張">›</button>
+</div>
+<div class="dots" id="dots"><button type="button" aria-label="第 1 張" class="on"></button><button type="button" aria-label="第 2 張"></button><button type="button" aria-label="第 3 張"></button><button type="button" aria-label="第 4 張"></button><button type="button" aria-label="第 5 張"></button></div>
+<div class="thumbs" id="thumbs"><img src="images/r-1.jpg" alt="海岸公路" class="on"><img src="images/r-2.jpg" alt="山路彎道"><img src="images/r-3.jpg" alt="夕陽下的歸途"><img src="images/r-4.jpg" alt="賽道體驗"><img src="images/r-5.jpg" alt="長途旅行"></div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <small>MOTO WORLD 機車圖鑑｜網頁設計期末作業｜數媒1A 1155448006 曹原彰</small>
+    <div class="btns"><a class="btn" href="index.html">← 回首頁</a><a class="btn ghost" href="showhide.html">上一頁：4.2 行為面板：顯示隱藏</a><a class="btn ghost" href="#top">回頁首 ↑</a></div>
+  </div>
+</footer>
+<script src="jQueryAssets/jquery-1.11.1.min.js"></script>
+<script>
+$(function () {
+  var slides = $("#carousel .slide"), dots = $("#dots button"), thumbs = $("#thumbs img");
+  var now = 0, timer = null;
+
+  function go(n) {
+    n = (n + slides.length) % slides.length;
+    if (n === now) return;
+    slides.eq(now).stop(true, true).fadeOut(600).removeClass("on");
+    slides.eq(n).stop(true, true).fadeIn(600).addClass("on");
+    dots.removeClass("on").eq(n).addClass("on");
+    thumbs.removeClass("on").eq(n).addClass("on");
+    now = n;
+  }
+  function play() { stop(); timer = setInterval(function () { go(now + 1); }, 4000); }
+  function stop() { if (timer) clearInterval(timer); }
+
+  // 手動切換後重新計時，避免剛按完馬上又自動換張
+  $("#carousel .next").on("click", function () { go(now + 1); play(); });
+  $("#carousel .prev").on("click", function () { go(now - 1); play(); });
+  dots.on("click", function () { go(dots.index(this)); play(); });
+  thumbs.on("click", function () { go(thumbs.index(this)); play(); });
+  $("#carousel").on("mouseenter", stop).on("mouseleave", play);
+  play();
+});
+</script>
+</body>
+</html>

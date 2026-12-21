@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全裝備｜MOTO WORLD 機車圖鑑</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<script type="text/javascript">
+function MM_showHideLayers() { //v9.0
+  var i,p,v,obj,args=MM_showHideLayers.arguments;
+  for (i=0; i<(args.length-2); i+=3) 
+  with (document) if (getElementById && ((obj=getElementById(args[i]))!=null)) { v=args[i+2];
+    if (obj.style) { obj=obj.style; v=(v=='show')?'visible':(v=='hide')?'hidden':v; }
+    obj.visibility=v; }
+}
+</script>
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body class="pg-showhide">
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"></span>
+      <span class="logo-text">MOTO WORLD<small>機車圖鑑</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="basic.html">1.1 基本功能</a></li>
+      <li><a href="layout.html">2.1 Div圖層切版</a></li>
+      <li><a href="accordion.html">3.1 Accordion</a></li>
+      <li><a href="tabs.html">3.2 Tabs</a></li>
+      <li><a href="effects.html">4.1 行為面板：效果</a></li>
+      <li><a href="showhide.html" class="active">4.2 行為面板：顯示隱藏</a></li>
+      <li><a href="carousel.html">5.1 特效功能</a></li>
+    </ul>
+  </div>
+</header>
+<main class="wrap">
+<div class="page-head">
+  <div class="no">4.2 行為面板：顯示隱藏元素</div>
+  <h1>騎車安全三件套</h1>
+  <p>用按鈕控制三張圖片顯示或隱藏，可以一張一張控制，也可以全部一起控制。</p>
+</div>
+<section class="section">
+  <div class="sh-ctrl">
+    <button class="btn" type="button" onClick="MM_showHideLayers('gear1','','show','gear2','','show','gear3','','show')">全部顯示</button>
+    <button class="btn ghost" type="button" onClick="MM_showHideLayers('gear1','','hide','gear2','','hide','gear3','','hide')">全部隱藏</button>
+  </div>
+  <div class="sh-grid">
+  <div class="sh-item">
+    <div class="pic"><img src="images/g-helmet.jpg" alt="安全帽" id="gear1"></div>
+    <h3>安全帽</h3>
+    <p>依法騎機車一定要戴。全罩式保護下巴，3/4 罩比較通風，記得扣好扣環。</p>
+    <div class="row">
+      <button class="btn" type="button" onClick="MM_showHideLayers('gear1','','show')">顯示</button>
+      <button class="btn ghost" type="button" onClick="MM_showHideLayers('gear1','','hide')">隱藏</button>
+    </div>
+  </div>
+  <div class="sh-item">
+    <div class="pic"><img src="images/g-jacket.jpg" alt="防摔衣" id="gear2"></div>
+    <h3>防摔衣</h3>
+    <p>肩膀、手肘、背部有護具，摔車滑行時能減少擦傷與撞擊。</p>
+    <div class="row">
+      <button class="btn" type="button" onClick="MM_showHideLayers('gear2','','show')">顯示</button>
+      <button class="btn ghost" type="button" onClick="MM_showHideLayers('gear2','','hide')">隱藏</button>
+    </div>
+  </div>
+  <div class="sh-item">
+    <div class="pic"><img src="images/g-gloves.jpg" alt="騎士手套" id="gear3"></div>
+    <h3>騎士手套</h3>
+    <p>掌心有耐磨材質，摔車時保護雙手，也讓握把抓得更穩。</p>
+    <div class="row">
+      <button class="btn" type="button" onClick="MM_showHideLayers('gear3','','show')">顯示</button>
+      <button class="btn ghost" type="button" onClick="MM_showHideLayers('gear3','','hide')">隱藏</button>
+    </div>
+  </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <small>MOTO WORLD 機車圖鑑｜網頁設計期末作業｜數媒1A 1155448006 曹原彰</small>
+    <div class="btns"><a class="btn" href="index.html">← 回首頁</a><a class="btn ghost" href="effects.html">上一頁：4.1 行為面板：效果</a><a class="btn ghost" href="carousel.html">下一頁：5.1 特效功能</a><a class="btn ghost" href="#top">回頁首 ↑</a></div>
+  </div>
+</footer>
+</body>
+</html>

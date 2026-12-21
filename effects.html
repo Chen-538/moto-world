@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特效展示｜MOTO WORLD 機車圖鑑</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<script src="jQueryAssets/jquery-1.11.1.min.js"></script>
+<script src="jQueryAssets/jquery-ui-effects.custom.min.js"></script>
+<script type="text/javascript">
+function MM_DW_effectBlind(obj,method,effect,dir,speed)
+{
+    obj[method](effect, { direction: dir}, speed);
+}
+function MM_DW_effectBounce(obj,method,effect,direction,distance,mode,times,speed)
+{
+    obj[method](effect, { direction:direction,distance:distance,mode:mode,times:times}, speed);
+}
+function MM_DW_effectFade(obj,method,effect,speed)
+{
+    obj[method](effect, {}, speed);
+}
+function MM_DW_effectFold(obj,method,effect,horizFirst,size,speed)
+{
+    obj[method](effect, { horizFirst:horizFirst, size:size}, speed);
+}
+function MM_DW_effectScale(obj,method,effect,direction,origin,percent,speed)
+{
+    obj[method](effect, { direction:direction, origin:origin, percent:percent}, speed);
+}
+function MM_DW_effectShake(obj,method,effect,direction,distance,times,speed)
+{
+    obj[method](effect, { direction:direction, distance:distance, times:times}, speed);
+}
+</script>
+<script type="text/javascript">
+function MM_showHideLayers() { //v9.0
+  var i,p,v,obj,args=MM_showHideLayers.arguments;
+  for (i=0; i<(args.length-2); i+=3) 
+  with (document) if (getElementById && ((obj=getElementById(args[i]))!=null)) { v=args[i+2];
+    if (obj.style) { obj=obj.style; v=(v=='show')?'visible':(v=='hide')?'hidden':v; }
+    obj.visibility=v; }
+}
+</script>
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body class="pg-effects">
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"></span>
+      <span class="logo-text">MOTO WORLD<small>機車圖鑑</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="basic.html">1.1 基本功能</a></li>
+      <li><a href="layout.html">2.1 Div圖層切版</a></li>
+      <li><a href="accordion.html">3.1 Accordion</a></li>
+      <li><a href="tabs.html">3.2 Tabs</a></li>
+      <li><a href="effects.html" class="active">4.1 行為面板：效果</a></li>
+      <li><a href="showhide.html">4.2 行為面板：顯示隱藏</a></li>
+      <li><a href="carousel.html">5.1 特效功能</a></li>
+    </ul>
+  </div>
+</header>
+<main class="wrap">
+<div class="page-head">
+  <div class="no">4.1 行為面板：效果</div>
+  <h1>六種特效展示</h1>
+  <p>每一排分成三個圖層：左邊啟動效果，中間的圖片會先顯示文字說明，再播放效果；右邊按「恢復」讓圖片回到原樣。</p>
+</div>
+<section class="section">
+  <div class="fx-row">
+    <div class="fx-left" id="left1">
+      <h3>Fade<small>淡出</small></h3>
+      <p>圖片的透明度慢慢降低，直到完全消失。</p>
+      <button class="btn" type="button" onClick="MM_showHideLayers('note1','','show');setTimeout(function(){MM_showHideLayers('note1','','hide');MM_DW_effectFade($('#fx1'),'hide','fade',1000);},1500)">啟動效果</button>
+    </div>
+    <div class="fx-mid" id="mid1">
+      <div class="fx-note" id="note1">接下來的效果是 <b>Fade（淡出）</b>：圖片的透明度慢慢降低，直到完全消失。</div>
+      <img src="images/t-scooter.jpg" alt="淡出效果示範" id="fx1">
+    </div>
+    <div class="fx-right" id="right1">
+      <p>效果做完後<br>按這裡恢復</p>
+      <button class="btn ghost" type="button" onClick="MM_DW_effectFade($('#fx1'),'show','fade',1000)">恢復</button>
+    </div>
+  </div>
+  <div class="fx-row">
+    <div class="fx-left" id="left2">
+      <h3>Bounce<small>彈跳</small></h3>
+      <p>圖片像越野車過跳台一樣上下彈跳，跳完消失。</p>
+      <button class="btn" type="button" onClick="MM_showHideLayers('note2','','show');setTimeout(function(){MM_showHideLayers('note2','','hide');MM_DW_effectBounce($('#fx2'),'effect','bounce','up',40,'hide',5,1000);},1500)">啟動效果</button>
+    </div>
+    <div class="fx-mid" id="mid2">
+      <div class="fx-note" id="note2">接下來的效果是 <b>Bounce（彈跳）</b>：圖片像越野車過跳台一樣上下彈跳，跳完消失。</div>
+      <img src="images/t-dirt.jpg" alt="彈跳效果示範" id="fx2">
+    </div>
+    <div class="fx-right" id="right2">
+      <p>效果做完後<br>按這裡恢復</p>
+      <button class="btn ghost" type="button" onClick="MM_DW_effectBounce($('#fx2'),'effect','bounce','up',40,'show',5,1000)">恢復</button>
+    </div>
+  </div>
+  <div class="fx-row">
+    <div class="fx-left" id="left3">
+      <h3>Scale<small>縮放</small></h3>
+      <p>圖片從中心縮小到看不見。</p>
+      <button class="btn" type="button" onClick="MM_showHideLayers('note3','','show');setTimeout(function(){MM_showHideLayers('note3','','hide');MM_DW_effectScale($('#fx3'),'hide','scale','both',['middle','center'],0,1000);},1500)">啟動效果</button>
+    </div>
+    <div class="fx-mid" id="mid3">
+      <div class="fx-note" id="note3">接下來的效果是 <b>Scale（縮放）</b>：圖片從中心縮小到看不見。</div>
+      <img src="images/t-sport.jpg" alt="縮放效果示範" id="fx3">
+    </div>
+    <div class="fx-right" id="right3">
+      <p>效果做完後<br>按這裡恢復</p>
+      <button class="btn ghost" type="button" onClick="MM_DW_effectScale($('#fx3'),'show','scale','both',['middle','center'],0,1000)">恢復</button>
+    </div>
+  </div>
+  <div class="fx-row">
+    <div class="fx-left" id="left4">
+      <h3>Fold<small>摺疊</small></h3>
+      <p>圖片先上下摺起，再左右摺起，像摺紙一樣收掉。</p>
+      <button class="btn" type="button" onClick="MM_showHideLayers('note4','','show');setTimeout(function(){MM_showHideLayers('note4','','hide');MM_DW_effectFold($('#fx4'),'hide','fold',false,15,1000);},1500)">啟動效果</button>
+    </div>
+    <div class="fx-mid" id="mid4">
+      <div class="fx-note" id="note4">接下來的效果是 <b>Fold（摺疊）</b>：圖片先上下摺起，再左右摺起，像摺紙一樣收掉。</div>
+      <img src="images/t-standard.jpg" alt="摺疊效果示範" id="fx4">
+    </div>
+    <div class="fx-right" id="right4">
+      <p>效果做完後<br>按這裡恢復</p>
+      <button class="btn ghost" type="button" onClick="MM_DW_effectFold($('#fx4'),'show','fold',false,15,1000)">恢復</button>
+    </div>
+  </div>
+  <div class="fx-row">
+    <div class="fx-left" id="left5">
+      <h3>Blind<small>百葉窗</small></h3>
+      <p>圖片像拉下百葉窗一樣，由下往上收起。</p>
+      <button class="btn" type="button" onClick="MM_showHideLayers('note5','','show');setTimeout(function(){MM_showHideLayers('note5','','hide');MM_DW_effectBlind($('#fx5'),'hide','blind','up',1000);},1500)">啟動效果</button>
+    </div>
+    <div class="fx-mid" id="mid5">
+      <div class="fx-note" id="note5">接下來的效果是 <b>Blind（百葉窗）</b>：圖片像拉下百葉窗一樣，由下往上收起。</div>
+      <img src="images/t-naked.jpg" alt="百葉窗效果示範" id="fx5">
+    </div>
+    <div class="fx-right" id="right5">
+      <p>效果做完後<br>按這裡恢復</p>
+      <button class="btn ghost" type="button" onClick="MM_DW_effectBlind($('#fx5'),'show','blind','up',1000)">恢復</button>
+    </div>
+  </div>
+  <div class="fx-row">
+    <div class="fx-left" id="left6">
+      <h3>Shake<small>震動</small></h3>
+      <p>圖片左右快速晃動，像引擎發動時的震動，晃完消失。</p>
+      <button class="btn" type="button" onClick="MM_showHideLayers('note6','','show');setTimeout(function(){MM_showHideLayers('note6','','hide');MM_DW_effectShake($('#fx6'),'hide','shake','left',20,5,1000);},1500)">啟動效果</button>
+    </div>
+    <div class="fx-mid" id="mid6">
+      <div class="fx-note" id="note6">接下來的效果是 <b>Shake（震動）</b>：圖片左右快速晃動，像引擎發動時的震動，晃完消失。</div>
+      <img src="images/t-cafe.jpg" alt="震動效果示範" id="fx6">
+    </div>
+    <div class="fx-right" id="right6">
+      <p>效果做完後<br>按這裡恢復</p>
+      <button class="btn ghost" type="button" onClick="MM_DW_effectShake($('#fx6'),'show','shake','left',20,5,1000)">恢復</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <small>MOTO WORLD 機車圖鑑｜網頁設計期末作業｜數媒1A 1155448006 曹原彰</small>
+    <div class="btns"><a class="btn" href="index.html">← 回首頁</a><a class="btn ghost" href="tabs.html">上一頁：3.2 Tabs</a><a class="btn ghost" href="showhide.html">下一頁：4.2 行為面板：顯示隱藏</a><a class="btn ghost" href="#top">回頁首 ↑</a></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台灣機車文化｜MOTO WORLD 機車圖鑑</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="jQueryAssets/jquery.ui.core.min.css" rel="stylesheet" type="text/css">
+<link href="jQueryAssets/jquery.ui.theme.min.css" rel="stylesheet" type="text/css">
+<link href="jQueryAssets/jquery.ui.tabs.min.css" rel="stylesheet" type="text/css">
+<script src="jQueryAssets/jquery-1.11.1.min.js"></script>
+<script src="jQueryAssets/jquery.ui-1.10.4.tabs.min.js"></script>
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body class="pg-tabs">
+<header class="topbar" id="top">
+  <div class="topbar-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark"></span>
+      <span class="logo-text">MOTO WORLD<small>機車圖鑑</small></span>
+    </a>
+    <ul class="menu">
+      <li><a href="index.html">首頁</a></li>
+      <li><a href="basic.html">1.1 基本功能</a></li>
+      <li><a href="layout.html">2.1 Div圖層切版</a></li>
+      <li><a href="accordion.html">3.1 Accordion</a></li>
+      <li><a href="tabs.html" class="active">3.2 Tabs</a></li>
+      <li><a href="effects.html">4.1 行為面板：效果</a></li>
+      <li><a href="showhide.html">4.2 行為面板：顯示隱藏</a></li>
+      <li><a href="carousel.html">5.1 特效功能</a></li>
+    </ul>
+  </div>
+</header>
+<main class="wrap">
+<div class="page-head">
+  <div class="no">3.2 jQuery UI：Tabs 標籤面板</div>
+  <h1>台灣機車文化</h1>
+  <p>台灣平均每 1.6 個人就有一台機車，密度是全世界數一數二的。點上方的標籤切換主題。</p>
+</div>
+<section class="section">
+<div id="Tabs1">
+  <ul>
+    <li><a href="#tab-waterfall">機車瀑布</a></li>
+    <li><a href="#tab-turn">兩段式左轉</a></li>
+    <li><a href="#tab-round">機車環島</a></li>
+    <li><a href="#tab-parking">騎樓與停車</a></li>
+  </ul>
+  <div id="tab-waterfall">
+    <div class="media">
+      <img src="images/c-waterfall.jpg" alt="機車瀑布">
+      <div class="t"><h3>機車瀑布</h3><p>每天早上七點多，新北市三重往台北市的台北橋上，上萬台機車一起湧下引道，看起來就像一道瀑布。這個畫面還被外國媒體報導，成為台灣特有的街景。</p><p style="color:var(--muted)">人口密集、大眾運輸還沒到家門口的地方，機車就是最快的通勤方式。</p></div>
+    </div>
+  </div>
+  <div id="tab-turn">
+    <div class="media">
+      <img src="images/c-turn.jpg" alt="兩段式左轉">
+      <div class="t"><h3>兩段式左轉</h3><p>在台灣的大路口，機車常常不能直接左轉，要先直走到「機車待轉區」停好，等另一個方向綠燈再前進，這叫兩段式左轉。</p><p style="color:var(--muted)">路口的標誌會寫「禁止機車左轉」或「機慢車兩段左轉」，騎車前要先看清楚。</p></div>
+    </div>
+  </div>
+  <div id="tab-round">
+    <div class="media">
+      <img src="images/c-round.jpg" alt="機車環島">
+      <div class="t"><h3>機車環島</h3><p>騎機車繞台灣一圈，是很多人的夢想清單。走台 1、台 9、台 11 線，全程一千多公里，一般安排 5 到 9 天，可以看到西部平原、南迴山路和東海岸。</p><p style="color:var(--muted)">出發前要檢查輪胎、煞車和機油，並帶好雨衣與行動電源。</p></div>
+    </div>
+  </div>
+  <div id="tab-parking">
+    <div class="media">
+      <img src="images/c-parking.jpg" alt="騎樓與停車">
+      <div class="t"><h3>騎樓與停車</h3><p>台灣城市裡，人行道和騎樓旁常常停滿機車。很多縣市已經推動機車停車格收費，讓停車更有秩序，也把人行空間還給行人。</p><p style="color:var(--muted)">停車時要停在格子內，不要擋住騎樓、消防栓和無障礙坡道。</p></div>
+    </div>
+  </div>
+</div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <small>MOTO WORLD 機車圖鑑｜網頁設計期末作業｜數媒1A 1155448006 曹原彰</small>
+    <div class="btns"><a class="btn" href="index.html">← 回首頁</a><a class="btn ghost" href="accordion.html">上一頁：3.1 Accordion</a><a class="btn ghost" href="effects.html">下一頁：4.1 行為面板：效果</a><a class="btn ghost" href="#top">回頁首 ↑</a></div>
+  </div>
+</footer>
+<script type="text/javascript">
+$(function() {
+	$( "#Tabs1" ).tabs();
+});
+</script>
+</body>
+</html>
