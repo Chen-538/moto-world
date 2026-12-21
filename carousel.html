@@ -35,7 +35,12 @@
   <p>五張圖片每 4 秒自動輪播，滑鼠移上去會暫停；也可以按左右箭頭、下方圓點或縮圖切換。</p>
 </div>
 <section class="section">
-<div class="carousel" id="carousel">
+<div class="zoom-tools">
+  <button class="btn" id="zoom-toggle" type="button" aria-pressed="false" aria-controls="carousel" aria-describedby="zoom-help">局部放大（2 倍）</button>
+  <span class="zoom-status" id="zoom-status" role="status"></span>
+  <p id="zoom-help">移動滑鼠或點按、拖曳圖片查看細節。聚焦圖片後可用方向鍵移動，Esc 關閉。</p>
+</div>
+<div class="carousel" id="carousel" tabindex="-1" role="region" aria-label="旅行圖片與局部放大鏡" aria-describedby="zoom-help">
   <div class="slide on">
     <img src="images/r-1.jpg" alt="海岸公路">
     <div class="cap"><div class="num">01 / 05</div><h3>海岸公路</h3><p>沿著海岸線騎，一邊是山、一邊是海，台 11 線就是這種風景。</p></div>
@@ -56,6 +61,7 @@
     <img src="images/r-5.jpg" alt="長途旅行">
     <div class="cap"><div class="num">05 / 05</div><h3>長途旅行</h3><p>把行李綁上後座，一台機車就能帶你走完整趟旅程。</p></div>
   </div>
+  <div class="zoom-lens" id="zoom-lens" hidden aria-hidden="true"></div>
   <button class="arrow prev" type="button" aria-label="上一張">‹</button>
   <button class="arrow next" type="button" aria-label="下一張">›</button>
 </div>
@@ -73,26 +79,142 @@
 <script>
 $(function () {
   var slides = $("#carousel .slide"), dots = $("#dots button"), thumbs = $("#thumbs img");
-  var now = 0, timer = null;
+  var now = 0, timer = null, zoom = false, hovering = false;
+  var stage = document.getElementById("carousel"), lens = document.getElementById("zoom-lens");
+  var toggle = document.getElementById("zoom-toggle"), point = { x: .5, y: .5 }, drag = null;
+  var status = document.getElementById("zoom-status");
+  var arrowTouch = null;
+
+  function renderLens() {
+    if (!zoom) return;
+    var img = slides[now].firstElementChild, rect = img.getBoundingClientRect();
+    var w = rect.width, h = rect.height;
+    if (!img.naturalWidth || !w || !h) { lens.hidden = true; return; }
+
+    // 依照 object-fit: cover 的置中裁切，找出原始圖片上的取樣位置。
+    var scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+    var iw = img.naturalWidth * scale, ih = img.naturalHeight * scale;
+    var size = Math.min(180, w * .46, h * .68), r = size / 2;
+    var x = point.x * w, y = point.y * h;
+    var left = Math.max(0, Math.min(w - size, x - r));
+    var top = Math.max(0, Math.min(h - size, y - r));
+    // 鏡片靠近邊緣時，仍以游標在鏡片內的位置對齊同一個取樣點。
+    var localX = x - left, localY = y - top;
+    var backgroundX = localX - 2 * (x + (iw - w) / 2);
+    var backgroundY = localY - 2 * (y + (ih - h) / 2);
+    // 只縮小游標所在的圓角，讓角落的取樣點也留在鏡片內。
+    var right = size - localX, bottom = size - localY;
+    lens.style.borderRadius = [localX + localY, right + localY, right + bottom, localX + bottom]
+      .map(function (distance) { return Math.max(0, Math.min(r, distance)) + "px"; }).join(" ");
+    lens.style.width = lens.style.height = size + "px";
+    lens.style.left = left + "px";
+    lens.style.top = top + "px";
+    lens.style.backgroundImage = 'url("' + img.src + '")';
+    lens.style.backgroundSize = (iw * 2) + "px " + (ih * 2) + "px";
+    lens.style.backgroundPosition = backgroundX + "px " + backgroundY + "px";
+    lens.hidden = false;
+  }
+  function locate(e) {
+    var rect = slides[now].firstElementChild.getBoundingClientRect();
+    point.x = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    point.y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    renderLens();
+  }
+  function setZoom(on) {
+    zoom = on;
+    stage.classList.toggle("zoom-on", on);
+    stage.tabIndex = on ? 0 : -1;
+    toggle.setAttribute("aria-pressed", String(on));
+    status.textContent = on ? "放大中・輪播暫停" : "";
+    if (on) {
+      stop();
+      slides.stop(true, true);
+      renderLens();
+      stage.focus({ preventScroll: true });
+    } else {
+      lens.hidden = true;
+      if (drag !== null && stage.hasPointerCapture(drag)) stage.releasePointerCapture(drag);
+      drag = null;
+      arrowTouch = null;
+      toggle.focus({ preventScroll: true });
+      play();
+    }
+  }
+  toggle.addEventListener("click", function () { setZoom(!zoom); });
+  stage.addEventListener("pointerdown", function (e) {
+    if (!zoom || !e.isPrimary || e.button !== 0 || e.target.closest("button")) return;
+    if (e.pointerType !== "mouse") {
+      drag = e.pointerId;
+      stage.setPointerCapture(drag);
+    }
+    locate(e);
+    stage.focus({ preventScroll: true });
+  });
+  stage.addEventListener("pointermove", function (e) {
+    if (zoom && !e.target.closest("button") && (e.pointerType === "mouse" || drag === e.pointerId)) locate(e);
+  });
+  function endDrag(e) { if (drag === e.pointerId) drag = null; }
+  stage.addEventListener("lostpointercapture", endDrag);
+
+  // 手機瀏覽器可能吃掉拖曳後的原生 click，直接完成符合輕點條件的觸控操作。
+  document.addEventListener("touchstart", function (e) {
+    var button = e.target.closest(".arrow");
+    arrowTouch = zoom && button && stage.contains(button) && e.touches.length === 1
+      ? { button: button, start: e.changedTouches[0] } : null;
+  }, { passive: true });
+  function isArrowTap(touch) {
+    return touch.identifier === arrowTouch.start.identifier
+      && Math.hypot(touch.clientX - arrowTouch.start.clientX, touch.clientY - arrowTouch.start.clientY) <= 10
+      && arrowTouch.button.contains(document.elementFromPoint(touch.clientX, touch.clientY));
+  }
+  stage.addEventListener("touchmove", function (e) {
+    if (arrowTouch && !isArrowTap(e.changedTouches[0])) arrowTouch = null;
+  }, { passive: true });
+  stage.addEventListener("touchcancel", function () { arrowTouch = null; });
+  stage.addEventListener("touchend", function (e) {
+    if (!zoom || !e.target.closest(".arrow")) return;
+    var button = arrowTouch && e.touches.length === 0 && isArrowTap(e.changedTouches[0]) ? arrowTouch.button : null;
+    arrowTouch = null;
+    if (!e.cancelable) return;
+    e.preventDefault();
+    if (button) button.click();
+  }, { passive: false });
+
+  stage.addEventListener("keydown", function (e) {
+    if (!zoom || e.target !== stage) return;
+    var delta = { ArrowLeft: [-.04, 0], ArrowRight: [.04, 0], ArrowUp: [0, -.04], ArrowDown: [0, .04] }[e.key];
+    if (!delta) return;
+    e.preventDefault();
+    point.x = Math.max(0, Math.min(1, point.x + delta[0]));
+    point.y = Math.max(0, Math.min(1, point.y + delta[1]));
+    renderLens();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (zoom && e.key === "Escape") setZoom(false);
+  });
+  $(window).on("resize", renderLens);
+  slides.find("img").attr("draggable", "false").on("load", renderLens);
 
   function go(n) {
     n = (n + slides.length) % slides.length;
     if (n === now) return;
-    slides.eq(now).stop(true, true).fadeOut(600).removeClass("on");
-    slides.eq(n).stop(true, true).fadeIn(600).addClass("on");
+    slides.eq(now).stop(true, true).fadeOut(zoom ? 0 : 600).removeClass("on");
+    slides.eq(n).stop(true, true).fadeIn(zoom ? 0 : 600).addClass("on");
     dots.removeClass("on").eq(n).addClass("on");
     thumbs.removeClass("on").eq(n).addClass("on");
     now = n;
+    renderLens();
   }
-  function play() { stop(); timer = setInterval(function () { go(now + 1); }, 4000); }
-  function stop() { if (timer) clearInterval(timer); }
+  function play() { stop(); if (!zoom && !hovering) timer = setInterval(function () { go(now + 1); }, 4000); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
 
   // 手動切換後重新計時，避免剛按完馬上又自動換張
   $("#carousel .next").on("click", function () { go(now + 1); play(); });
   $("#carousel .prev").on("click", function () { go(now - 1); play(); });
   dots.on("click", function () { go(dots.index(this)); play(); });
   thumbs.on("click", function () { go(thumbs.index(this)); play(); });
-  $("#carousel").on("mouseenter", stop).on("mouseleave", play);
+  stage.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { hovering = true; stop(); } });
+  stage.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") { hovering = false; play(); } });
   play();
 });
 </script>
