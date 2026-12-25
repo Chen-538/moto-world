@@ -31,9 +31,14 @@ function MM_swapImage() { //v3.0
    if ((x=MM_findObj(a[i]))!=null){document.MM_sr[j++]=x; if(!x.oSrc) x.oSrc=x.src; x.src=a[i+2];}
 }
 </script>
-<link href="css/style.css" rel="stylesheet">
+<style type="text/css">
+body {
+	background-image: linear-gradient(rgba(10,11,13,.80), rgba(10,11,13,.94)), url(images/bg-basic.jpg);
+}
+</style>
+<link href="css/style.css" rel="stylesheet" type="text/css">
 </head>
-<body class="pg-basic" onLoad="MM_preloadImages('images/t-scooter-2.jpg','images/t-standard-2.jpg','images/t-naked-2.jpg','images/t-sport-2.jpg','images/t-dirt-2.jpg','images/t-cafe-2.jpg')">
+<body onLoad="MM_preloadImages('images/t-scooter-2.jpg','images/t-standard-2.jpg','images/t-naked-2.jpg','images/t-sport-2.jpg','images/t-dirt-2.jpg','images/t-cafe-2.jpg')">
 <header class="topbar" id="top">
   <div class="topbar-inner">
     <a class="logo" href="index.html">
@@ -55,80 +60,59 @@ function MM_swapImage() { //v3.0
 <main class="wrap">
 <div class="page-head">
   <div class="no">1.1 基本功能</div>
-  <h1>六大車種總覽</h1>
-  <p>機車依照用途和外型可以分成很多種。下面用表格整理六種最常見的車種，把滑鼠移到照片上，會換成另一張照片。</p>
+  <h1>六大車種</h1>
+  <p>點上面的車種跳到該格，滑鼠移到照片上會換圖。</p>
 </div>
 <div class="anchor-bar">
-  <a class="btn ghost" href="#types">↓ 跳到：車種表格</a>
-  <a class="btn ghost" href="#tips">↓ 跳到：選車小建議</a>
-  <a class="btn ghost" href="#note">↓ 跳到：騎車前要知道</a>
+  <a class="btn ghost" href="#scooter">速克達</a>
+  <a class="btn ghost" href="#standard">檔車</a>
+  <a class="btn ghost" href="#naked">街車</a>
+  <a class="btn ghost" href="#sport">跑車</a>
+  <a class="btn ghost" href="#dirt">越野車</a>
+  <a class="btn ghost" href="#cafe">復古車</a>
 </div>
-
-<section class="section" id="types">
-  <h2>車種表格</h2>
-  <p class="hover-tip">滑鼠移到照片上可以換圖</p>
+<section class="section">
   <table class="bike-table">
     <tr>
-      <td>
+      <td><a name="scooter" id="scooter"></a>
         <img src="images/t-scooter.jpg" alt="速克達" id="Image1"
              onMouseOver="MM_swapImage('Image1','','images/t-scooter-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>速克達<small>SCOOTER</small></h3><p>腳踏板平坦、無段變速，催油門就走。通勤買菜最常見，車廂還能放安全帽。</p></div>
+        <div class="cell-txt"><h3>速克達<small>SCOOTER</small></h3><a class="to-top" href="#top">↑ Top</a></div>
       </td>
-      <td>
+      <td><a name="standard" id="standard"></a>
         <img src="images/t-standard.jpg" alt="檔車" id="Image2"
              onMouseOver="MM_swapImage('Image2','','images/t-standard-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>檔車<small>STANDARD</small></h3><p>要自己踩離合器換檔，騎起來比較有操控感，是很多人學騎車的起點。</p></div>
+        <div class="cell-txt"><h3>檔車<small>STANDARD</small></h3><a class="to-top" href="#top">↑ Top</a></div>
       </td>
-      <td>
+      <td><a name="naked" id="naked"></a>
         <img src="images/t-naked.jpg" alt="街車" id="Image3"
              onMouseOver="MM_swapImage('Image3','','images/t-naked-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>街車<small>NAKED</small></h3><p>沒有整流罩、引擎外露，坐姿挺直，市區和山路都好騎。</p></div>
+        <div class="cell-txt"><h3>街車<small>NAKED</small></h3><a class="to-top" href="#top">↑ Top</a></div>
       </td>
     </tr>
     <tr>
-      <td>
+      <td><a name="sport" id="sport"></a>
         <img src="images/t-sport.jpg" alt="跑車" id="Image4"
              onMouseOver="MM_swapImage('Image4','','images/t-sport-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>跑車<small>SPORT</small></h3><p>全身包覆整流罩、坐姿前傾，為了高速與賽道設計，加速很快。</p></div>
+        <div class="cell-txt"><h3>跑車<small>SPORT</small></h3><a class="to-top" href="#top">↑ Top</a></div>
       </td>
-      <td>
+      <td><a name="dirt" id="dirt"></a>
         <img src="images/t-dirt.jpg" alt="越野車" id="Image5"
              onMouseOver="MM_swapImage('Image5','','images/t-dirt-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>越野車<small>DIRT</small></h3><p>懸吊行程長、輪胎有大顆顆粒，泥地、砂石路、跳台都能跑。</p></div>
+        <div class="cell-txt"><h3>越野車<small>DIRT</small></h3><a class="to-top" href="#top">↑ Top</a></div>
       </td>
-      <td>
+      <td><a name="cafe" id="cafe"></a>
         <img src="images/t-cafe.jpg" alt="復古車" id="Image6"
              onMouseOver="MM_swapImage('Image6','','images/t-cafe-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>復古車<small>CAFE RACER</small></h3><p>源自 1960 年代倫敦，低把手、單人座，外型保留老機車的味道。</p></div>
+        <div class="cell-txt"><h3>復古車<small>CAFE RACER</small></h3><a class="to-top" href="#top">↑ Top</a></div>
       </td>
     </tr>
   </table>
 </section>
-
-<section class="section" id="tips">
-  <h2>選車小建議</h2>
-  <div class="tips">
-    <div class="panel"><h3>每天通勤</h3><p>選速克達。好騎、好停、油耗低，車廂可以放雨衣和安全帽。</p></div>
-    <div class="panel"><h3>想學換檔</h3><p>從小排氣量的檔車開始，熟悉離合器和換檔時機，再考慮大一點的車。</p></div>
-    <div class="panel"><h3>週末出遊</h3><p>街車坐姿輕鬆、操控好，跑山或騎遠路都不會太累。</p></div>
-    <div class="panel"><h3>喜歡造型</h3><p>復古車外型最有特色，很多車主會自己改裝成獨一無二的樣子。</p></div>
-  </div>
-  <p style="margin-top:22px"><a class="btn ghost" href="#top">↑ 回到頁首</a></p>
-</section>
-
-<section class="section" id="note">
-  <h2>騎車前要知道</h2>
-  <div class="panel" style="padding:22px 26px">
-    <p style="margin:0 0 8px">在台灣騎機車要有對應的駕照：50cc 以下考輕型機車駕照，50cc 到 250cc 考普通重型機車駕照（年滿 18 歲），250cc 以上要考大型重型機車駕照。</p>
-    <p style="margin:0;color:var(--muted)">不管騎哪一種車，都要戴好安全帽，並定期檢查輪胎、煞車和燈光。</p>
-  </div>
-  <p style="margin-top:22px"><a class="btn ghost" href="#types">↑ 回到車種表格</a> <a class="btn ghost" href="#top">↑ 回到頁首</a></p>
-</section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <small>MOTO WORLD 機車圖鑑｜網頁設計期末作業｜數媒1A 1155448006 曹原彰</small>
-    <div class="btns"><a class="btn" href="index.html">← 回首頁</a><a class="btn ghost" href="layout.html">下一頁：2.1 Div圖層切版</a><a class="btn ghost" href="#top">回頁首 ↑</a></div>
+    <small>數媒1A 1155448006 曹原彰｜網頁設計期末作業</small>
   </div>
 </footer>
 </body>

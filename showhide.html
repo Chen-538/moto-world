@@ -16,9 +16,14 @@ function MM_showHideLayers() { //v9.0
     obj.visibility=v; }
 }
 </script>
-<link href="css/style.css" rel="stylesheet">
+<style type="text/css">
+body {
+	background-image: linear-gradient(rgba(10,11,13,.80), rgba(10,11,13,.94)), url(images/bg-showhide.jpg);
+}
+</style>
+<link href="css/style.css" rel="stylesheet" type="text/css">
 </head>
-<body class="pg-showhide">
+<body>
 <header class="topbar" id="top">
   <div class="topbar-inner">
     <a class="logo" href="index.html">
@@ -40,8 +45,8 @@ function MM_showHideLayers() { //v9.0
 <main class="wrap">
 <div class="page-head">
   <div class="no">4.2 行為面板：顯示隱藏元素</div>
-  <h1>騎車安全三件套</h1>
-  <p>用按鈕控制三張圖片顯示或隱藏，可以一張一張控制，也可以全部一起控制。</p>
+  <h1>安全裝備</h1>
+  <p>按按鈕顯示或隱藏圖片。</p>
 </div>
 <section class="section">
   <div class="sh-ctrl">
@@ -52,7 +57,6 @@ function MM_showHideLayers() { //v9.0
   <div class="sh-item">
     <div class="pic"><img src="images/g-helmet.jpg" alt="安全帽" id="gear1"></div>
     <h3>安全帽</h3>
-    <p>依法騎機車一定要戴。全罩式保護下巴，3/4 罩比較通風，記得扣好扣環。</p>
     <div class="row">
       <button class="btn" type="button" onClick="MM_showHideLayers('gear1','','show')">顯示</button>
       <button class="btn ghost" type="button" onClick="MM_showHideLayers('gear1','','hide')">隱藏</button>
@@ -61,7 +65,6 @@ function MM_showHideLayers() { //v9.0
   <div class="sh-item">
     <div class="pic"><img src="images/g-jacket.jpg" alt="防摔衣" id="gear2"></div>
     <h3>防摔衣</h3>
-    <p>肩膀、手肘、背部有護具，摔車滑行時能減少擦傷與撞擊。</p>
     <div class="row">
       <button class="btn" type="button" onClick="MM_showHideLayers('gear2','','show')">顯示</button>
       <button class="btn ghost" type="button" onClick="MM_showHideLayers('gear2','','hide')">隱藏</button>
@@ -70,7 +73,6 @@ function MM_showHideLayers() { //v9.0
   <div class="sh-item">
     <div class="pic"><img src="images/g-gloves.jpg" alt="騎士手套" id="gear3"></div>
     <h3>騎士手套</h3>
-    <p>掌心有耐磨材質，摔車時保護雙手，也讓握把抓得更穩。</p>
     <div class="row">
       <button class="btn" type="button" onClick="MM_showHideLayers('gear3','','show')">顯示</button>
       <button class="btn ghost" type="button" onClick="MM_showHideLayers('gear3','','hide')">隱藏</button>
@@ -81,8 +83,7 @@ function MM_showHideLayers() { //v9.0
 </main>
 <footer class="foot">
   <div class="wrap">
-    <small>MOTO WORLD 機車圖鑑｜網頁設計期末作業｜數媒1A 1155448006 曹原彰</small>
-    <div class="btns"><a class="btn" href="index.html">← 回首頁</a><a class="btn ghost" href="effects.html">上一頁：4.1 行為面板：效果</a><a class="btn ghost" href="carousel.html">下一頁：5.1 特效功能</a><a class="btn ghost" href="#top">回頁首 ↑</a></div>
+    <small>數媒1A 1155448006 曹原彰｜網頁設計期末作業</small>
   </div>
 </footer>
 </body>
