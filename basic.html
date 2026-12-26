@@ -7,6 +7,7 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="css/bootstrap-4.4.1.css" rel="stylesheet" type="text/css">
 <script type="text/javascript">
 function MM_preloadImages() { //v3.0
   var d=document; if(d.images){ if(!d.MM_p) d.MM_p=new Array();
@@ -39,76 +40,73 @@ body {
 <link href="css/style.css" rel="stylesheet" type="text/css">
 </head>
 <body onLoad="MM_preloadImages('images/t-scooter-2.jpg','images/t-standard-2.jpg','images/t-naked-2.jpg','images/t-sport-2.jpg','images/t-dirt-2.jpg','images/t-cafe-2.jpg')">
-<header class="topbar" id="top">
-  <div class="topbar-inner">
-    <a class="logo" href="index.html">
-      <span class="logo-mark"></span>
-      <span class="logo-text">MOTO WORLD<small>機車圖鑑</small></span>
-    </a>
-    <ul class="menu">
-      <li><a href="index.html">首頁</a></li>
-      <li><a href="basic.html" class="active">1.1 基本功能</a></li>
-      <li><a href="layout.html">2.1 Div圖層切版</a></li>
-      <li><a href="accordion.html">3.1 Accordion</a></li>
-      <li><a href="tabs.html">3.2 Tabs</a></li>
-      <li><a href="effects.html">4.1 行為面板：效果</a></li>
-      <li><a href="showhide.html">4.2 行為面板：顯示隱藏</a></li>
-      <li><a href="carousel.html">5.1 特效功能</a></li>
-    </ul>
-  </div>
-</header>
+<a name="top" id="top"></a>
+<div class="wrap">
+<nav aria-label="Page navigation example">
+  <ul class="pagination">
+    <li class="page-item"> <a class="page-link" href="index.html" aria-label="Previous"> <span aria-hidden="true">&laquo;</span> <span class="sr-only">Previous</span> </a> </li>
+    <li class="page-item"><a class="page-link" href="index.html">首頁</a></li>
+    <li class="page-item active"><a class="page-link" href="basic.html">1.1 基本功能</a></li>
+    <li class="page-item"><a class="page-link" href="layout.html">2.1 Div圖層切版</a></li>
+    <li class="page-item"><a class="page-link" href="accordion.html">3.1 jQuery UI</a></li>
+    <li class="page-item"><a class="page-link" href="effects.html">4.1 行為面板</a></li>
+    <li class="page-item"><a class="page-link" href="carousel.html">5.1 特效功能</a></li>
+    <li class="page-item"> <a class="page-link" href="layout.html" aria-label="Next"> <span aria-hidden="true">&raquo;</span> <span class="sr-only">Next</span> </a> </li>
+  </ul>
+</nav>
+</div>
 <main class="wrap">
-<div class="page-head">
-  <div class="no">1.1 基本功能</div>
-  <h1>六大車種</h1>
-  <p>點上面的車種跳到該格，滑鼠移到照片上會換圖。</p>
-</div>
-<div class="anchor-bar">
-  <a class="btn ghost" href="#scooter">速克達</a>
-  <a class="btn ghost" href="#standard">檔車</a>
-  <a class="btn ghost" href="#naked">街車</a>
-  <a class="btn ghost" href="#sport">跑車</a>
-  <a class="btn ghost" href="#dirt">越野車</a>
-  <a class="btn ghost" href="#cafe">復古車</a>
-</div>
-<section class="section">
-  <table class="bike-table">
+<p class="intro">此網頁包含 音樂、錨點、表格、變換圖片</p>
+<audio class="page-audio" controls>
+  <source src="music/bgm.mp3" type="audio/mp3">
+</audio>
+
+<table class="anchor-table" border="1">
+  <tbody>
     <tr>
-      <td><a name="scooter" id="scooter"></a>
-        <img src="images/t-scooter.jpg" alt="速克達" id="Image1"
-             onMouseOver="MM_swapImage('Image1','','images/t-scooter-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>速克達<small>SCOOTER</small></h3><a class="to-top" href="#top">↑ Top</a></div>
-      </td>
-      <td><a name="standard" id="standard"></a>
-        <img src="images/t-standard.jpg" alt="檔車" id="Image2"
-             onMouseOver="MM_swapImage('Image2','','images/t-standard-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>檔車<small>STANDARD</small></h3><a class="to-top" href="#top">↑ Top</a></div>
-      </td>
-      <td><a name="naked" id="naked"></a>
-        <img src="images/t-naked.jpg" alt="街車" id="Image3"
-             onMouseOver="MM_swapImage('Image3','','images/t-naked-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>街車<small>NAKED</small></h3><a class="to-top" href="#top">↑ Top</a></div>
-      </td>
+      <td><a href="#scooter">速克達</a></td>
+      <td><a href="#standard">檔車</a></td>
+      <td><a href="#naked">街車</a></td>
+      <td><a href="#sport">跑車</a></td>
+      <td><a href="#dirt">越野車</a></td>
+      <td><a href="#cafe">復古車</a></td>
+    </tr>
+  </tbody>
+</table>
+<table class="bike-table" border="3" cellpadding="0" cellspacing="0">
+  <tbody>
+    <tr>
+      <td class="pic" bgcolor="#F4A79D"><a name="scooter" id="scooter"></a><img src="images/t-scooter.jpg" alt="速克達" width="340" height="226" id="Image1" onMouseOver="MM_swapImage('Image1','','images/t-scooter-2.jpg',1)" onMouseOut="MM_swapImgRestore()"></td>
+      <td class="name" nowrap="nowrap" bgcolor="#F4A79D">速克達</td>
+      <td class="up" align="right" valign="bottom" bgcolor="#F4A79D"><a href="#top"><img src="images/top.svg" width="48" height="50" alt="回頁首"></a></td>
     </tr>
     <tr>
-      <td><a name="sport" id="sport"></a>
-        <img src="images/t-sport.jpg" alt="跑車" id="Image4"
-             onMouseOver="MM_swapImage('Image4','','images/t-sport-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>跑車<small>SPORT</small></h3><a class="to-top" href="#top">↑ Top</a></div>
-      </td>
-      <td><a name="dirt" id="dirt"></a>
-        <img src="images/t-dirt.jpg" alt="越野車" id="Image5"
-             onMouseOver="MM_swapImage('Image5','','images/t-dirt-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>越野車<small>DIRT</small></h3><a class="to-top" href="#top">↑ Top</a></div>
-      </td>
-      <td><a name="cafe" id="cafe"></a>
-        <img src="images/t-cafe.jpg" alt="復古車" id="Image6"
-             onMouseOver="MM_swapImage('Image6','','images/t-cafe-2.jpg',1)" onMouseOut="MM_swapImgRestore()">
-        <div class="cell-txt"><h3>復古車<small>CAFE RACER</small></h3><a class="to-top" href="#top">↑ Top</a></div>
-      </td>
+      <td class="pic" bgcolor="#D9C7A7"><a name="standard" id="standard"></a><img src="images/t-standard.jpg" alt="檔車" width="340" height="226" id="Image2" onMouseOver="MM_swapImage('Image2','','images/t-standard-2.jpg',1)" onMouseOut="MM_swapImgRestore()"></td>
+      <td class="name" nowrap="nowrap" bgcolor="#D9C7A7">檔車</td>
+      <td class="up" align="right" valign="bottom" bgcolor="#D9C7A7"><a href="#top"><img src="images/top.svg" width="48" height="50" alt="回頁首"></a></td>
     </tr>
-  </table>
-</section>
+    <tr>
+      <td class="pic" bgcolor="#A8D5B0"><a name="naked" id="naked"></a><img src="images/t-naked.jpg" alt="街車" width="340" height="226" id="Image3" onMouseOver="MM_swapImage('Image3','','images/t-naked-2.jpg',1)" onMouseOut="MM_swapImgRestore()"></td>
+      <td class="name" nowrap="nowrap" bgcolor="#A8D5B0">街車</td>
+      <td class="up" align="right" valign="bottom" bgcolor="#A8D5B0"><a href="#top"><img src="images/top.svg" width="48" height="50" alt="回頁首"></a></td>
+    </tr>
+    <tr>
+      <td class="pic" bgcolor="#F7C08A"><a name="sport" id="sport"></a><img src="images/t-sport.jpg" alt="跑車" width="340" height="226" id="Image4" onMouseOver="MM_swapImage('Image4','','images/t-sport-2.jpg',1)" onMouseOut="MM_swapImgRestore()"></td>
+      <td class="name" nowrap="nowrap" bgcolor="#F7C08A">跑車</td>
+      <td class="up" align="right" valign="bottom" bgcolor="#F7C08A"><a href="#top"><img src="images/top.svg" width="48" height="50" alt="回頁首"></a></td>
+    </tr>
+    <tr>
+      <td class="pic" bgcolor="#EAD58F"><a name="dirt" id="dirt"></a><img src="images/t-dirt.jpg" alt="越野車" width="340" height="226" id="Image5" onMouseOver="MM_swapImage('Image5','','images/t-dirt-2.jpg',1)" onMouseOut="MM_swapImgRestore()"></td>
+      <td class="name" nowrap="nowrap" bgcolor="#EAD58F">越野車</td>
+      <td class="up" align="right" valign="bottom" bgcolor="#EAD58F"><a href="#top"><img src="images/top.svg" width="48" height="50" alt="回頁首"></a></td>
+    </tr>
+    <tr>
+      <td class="pic" bgcolor="#A9C3E8"><a name="cafe" id="cafe"></a><img src="images/t-cafe.jpg" alt="復古車" width="340" height="226" id="Image6" onMouseOver="MM_swapImage('Image6','','images/t-cafe-2.jpg',1)" onMouseOut="MM_swapImgRestore()"></td>
+      <td class="name" nowrap="nowrap" bgcolor="#A9C3E8">復古車</td>
+      <td class="up" align="right" valign="bottom" bgcolor="#A9C3E8"><a href="#top"><img src="images/top.svg" width="48" height="50" alt="回頁首"></a></td>
+    </tr>
+  </tbody>
+</table>
 </main>
 <footer class="foot">
   <div class="wrap">

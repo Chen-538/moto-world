@@ -19,84 +19,23 @@ body {
 a { color: #ff6a1a; }
 img { max-width: 100%; display: block; }
 
-/* ===== 選單 ===== */
-.topbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(12, 13, 16, 0.92);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
-}
-.topbar-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 10px 20px;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #eceae6;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.logo-mark {
-  width: 34px; height: 34px;
-  border-radius: 50%;
-  border: 3px solid #ff6a1a;
-  position: relative;
-}
-.logo-mark::after {           /* 轉速表指針 */
-  content: "";
-  position: absolute;
-  left: 50%; top: 50%;
-  width: 12px; height: 3px;
-  background: #ff6a1a;
-  transform-origin: left center;
-  transform: rotate(-40deg);
-}
-.logo-text { font-family: "Oswald", sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 1px; line-height: 1.1; }
-.logo-text small { display: block; font-family: "Noto Sans TC", sans-serif; font-size: 12px; font-weight: 500; color: #a9a7a2; letter-spacing: 3px; }
+/* ===== 選單（Dreamweaver Bootstrap Pagination） ===== */
+.pagination { flex-wrap: wrap; margin: 16px 0 0; }
+.page-link { color: #c94a05; font-size: 15px; }
+.page-link:hover { color: #a83d03; }
+.page-item.active .page-link { background-color: #c94a05; border-color: #c94a05; color: #fff; }
 
-.menu {
-  list-style: none;
-  margin: 0 0 0 auto;
-  padding: 0;
-  display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.menu::-webkit-scrollbar { display: none; }
-.menu a {
-  display: block;
-  padding: 8px 12px;
-  border-radius: 999px;
-  color: #a9a7a2;
-  text-decoration: none;
-  font-size: 15px;
-  white-space: nowrap;
-  transition: color .2s, background-color .2s;
-}
-.menu a:hover { color: #eceae6; background: rgba(255,255,255,.08); }
-.menu a.active { color: #fff; background: #c94a05; }
+/* 每頁開頭：一句「此網頁包含…」＋音樂＋子頁表格 */
+.intro { margin: 22px 0 8px; font-size: 15px; color: #cfccc6; }
+.page-audio { display: block; width: 300px; height: 40px; margin: 0 0 16px; }
+.sub-tabs, .anchor-table { width: 100%; max-width: 1083px; border-collapse: collapse; background: #fff; margin: 0 0 24px; table-layout: fixed; }
+.sub-tabs td, .anchor-table td { border: 1px solid #b9b9b9; text-align: center; font-size: 28px; font-weight: 700; line-height: 1.6; padding: 2px 4px; }
+.sub-tabs a, .anchor-table a { display: block; color: #c94a05; text-decoration: none; }
+.sub-tabs td.on { background: #c94a05; }
+.sub-tabs td.on a { color: #fff; }
 
 /* ===== 版面 ===== */
 .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-
-.page-head { padding: 64px 0 32px; }
-.page-head .no {
-  font-family: "Oswald", sans-serif;
-  color: #ff6a1a;
-  font-size: 15px;
-  letter-spacing: 4px;
-}
-.page-head h1 { margin: 6px 0 10px; font-size: 52px; line-height: 1.2; font-weight: 900; }
-.page-head p { margin: 0; max-width: 680px; color: #a9a7a2; }
 
 .section { padding: 24px 0 56px; }
 .section h2 { font-size: 28px; margin: 0 0 18px; display: flex; align-items: center; gap: 12px; }
@@ -126,6 +65,7 @@ img { max-width: 100%; display: block; }
 }
 .btn:hover { background: #a83d03; }
 .btn:active { transform: scale(.97); }
+.btn:focus { box-shadow: 0 0 0 3px rgba(255, 106, 26, 0.35); }
 .btn.ghost { background: transparent; color: #eceae6; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
 .btn.ghost:hover { background: rgba(255,255,255,.08); }
 
@@ -156,41 +96,26 @@ img { max-width: 100%; display: block; }
 .music-box span { font-size: 14px; color: #a9a7a2; }
 .music-box audio { height: 34px; width: 220px; }
 
-/* ===== 網頁1：表格 ===== */
-.anchor-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
-.bike-table { width: 100%; border-collapse: separate; border-spacing: 14px; margin: -14px; width: calc(100% + 28px); }
-.bike-table td {
-  width: 33.33%;
-  vertical-align: top;
-  background: rgba(20, 22, 27, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  padding: 0;
-  overflow: hidden;
-}
-.bike-table img { width: 100%; height: 220px; object-fit: cover; cursor: pointer; }
-.bike-table .cell-txt { padding: 14px 18px 18px; }
-.bike-table h3 { margin: 0 0 4px; font-size: 21px; }
-.bike-table h3 small { font-family: "Oswald", sans-serif; font-size: 13px; color: #ff6a1a; letter-spacing: 2px; margin-left: 6px; }
-.bike-table p { margin: 0; font-size: 15px; color: #a9a7a2; line-height: 1.7; }
-.hover-tip { font-size: 13px; color: #8fa3b8; margin: 0 0 12px; }
+/* ===== 網頁1：表格（6 列 × 3 欄：圖、名稱、回頁首） ===== */
+.bike-table { border: 3px solid #222; border-collapse: collapse; margin: 0 0 40px; color: #1a1a1a; }
+.bike-table td { border: 1px solid rgba(0, 0, 0, 0.25); padding: 12px; }
+.bike-table td.pic img { width: 340px; height: 226px; object-fit: cover; cursor: pointer; }
+.bike-table td.name { width: 260px; font-size: 34px; font-weight: 700; text-align: center; }
+.bike-table td.up { width: 80px; text-align: right; }
+.bike-table td.up img { display: inline-block; }
 
-/* ===== 網頁2：Div 切版 ===== */
-.div-row { display: flex; gap: 16px; margin-bottom: 16px; }
-.div-row .box {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  background: rgba(20, 22, 27, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-}
-.div-row .box img { width: 100%; height: 200px; object-fit: cover; }
-.div-row.r1 .box img { height: 280px; }
-.div-row.r3 .box img { height: 160px; }
-.div-row .box .t { padding: 14px 18px 18px; }
-.div-row .box h3 { margin: 0 0 4px; font-size: 20px; }
-.div-row .box p { margin: 0; color: #a9a7a2; font-size: 15px; line-height: 1.7; }
+/* ===== 網頁2、6：Div 圖層（AP Div，位置與大小寫在各頁 <style>） ===== */
+.apbox { position: relative; width: 1160px; margin: 0 0 40px; color: #1a1a1a; }
+#layoutbox { height: 951px; }
+#shbox { height: 734px; }
+.apbox > div { border: 3px solid #000; text-align: center; font-size: 26px; font-weight: 700; overflow: hidden; padding-top: 8px; }
+.apbox > div p { margin: 10px 0 0; }
+.apbox img { margin: 0 auto; object-fit: cover; }
+#d0, #s0 { padding-top: 0; font-size: 30px; line-height: 54px; letter-spacing: 4px; }
+#d10 img, #s9 img { margin-top: 6px; }
+#s1, #s2, #s3, #s4, #s5 { font-size: 20px; }
+#s1 p, #s2 p, #s3 p, #s4 p, #s5 p { margin: 4px 0 6px; }
+#b1 p, #b2 p, #b3 p, #b4 p, #b5 p { margin: 12px 0 0; }
 
 /* ===== 網頁3、4：jQuery UI 覆寫 ===== */
 .ui-widget { font-family: inherit; font-size: inherit; }
@@ -253,16 +178,6 @@ img { max-width: 100%; display: block; }
 }
 .fx-right { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; }
 
-/* ===== 網頁6：顯示隱藏 ===== */
-.sh-ctrl { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
-.sh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.sh-item { background: rgba(20, 22, 27, 0.86); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 16px; }
-.sh-item .pic { height: 260px; border-radius: 10px; overflow: hidden; background: #15171b; }
-.sh-item .pic img { width: 100%; height: 260px; object-fit: cover; }
-.sh-item h3 { margin: 14px 0 4px; font-size: 20px; }
-.sh-item p { margin: 0 0 14px; color: #a9a7a2; font-size: 15px; }
-.sh-item .row { display: flex; gap: 8px; }
-
 /* ===== 網頁7：輪播（Dreamweaver Bootstrap Carousel） ===== */
 #carouselExampleIndicators1 { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); background: #000; }
 #carouselExampleIndicators1 .carousel-item img { width: 100%; height: 600px; object-fit: cover; }
@@ -274,17 +189,9 @@ img { max-width: 100%; display: block; }
 /* ===== 手機 ===== */
 @media (max-width: 860px) {
   .hero h1 { font-size: 46px; }
-  .page-head h1 { font-size: 34px; }
-  .topbar-inner { flex-direction: column; align-items: stretch; gap: 8px; }
-  .menu { margin: 0; }
-  .bike-table, .bike-table tbody, .bike-table tr, .bike-table td { display: block; width: 100%; }
-  .bike-table { margin: 0; border-spacing: 0; }
-  .bike-table td { margin-bottom: 14px; }
-  .div-row { flex-direction: column; }
   .media { flex-direction: column; }
   .media img { width: 100%; height: 220px; }
   .fx-row { grid-template-columns: 1fr; }
-  .sh-grid { grid-template-columns: 1fr; }
   .music-box { margin: 14px 0 0; }
   #carouselExampleIndicators1 .carousel-item img { height: 280px; }
   #carouselExampleIndicators1 .carousel-caption h5 { font-size: 20px; }
@@ -292,18 +199,6 @@ img { max-width: 100%; display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-}
-
-/* 錨點跳轉時不要被固定選單蓋住 */
-[id] { scroll-margin-top: 90px; }
-
-/* 中等寬度（平板、窄視窗）：選單放到 logo 下一行，避免被切掉 */
-@media (max-width: 1100px) {
-  .topbar-inner { flex-direction: column; align-items: stretch; gap: 8px; }
-  .menu { margin: 0; flex-wrap: wrap; }
-}
-@media (max-width: 860px) {
-  .menu { flex-wrap: nowrap; }
 }
 
 /* Dreamweaver 2021 的 jQuery UI 1.14：三角形圖示和年份之間留空隙 */
@@ -325,7 +220,32 @@ img { max-width: 100%; display: block; }
 }
 .media .t p.muted { color: #a9a7a2; }
 
-/* 首頁選單按鈕、基本功能頁回頁首連結 */
-.home-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; max-width: 760px; }
-.bike-table .to-top { font-size: 14px; color: #ff6a1a; text-decoration: none; }
-.bike-table .cell-txt { display: flex; justify-content: space-between; align-items: baseline; }
+/* Div 圖層在窄螢幕：切版頁改成上下排；顯示隱藏頁縮小尺寸，大圖仍疊在同一個位置 */
+@media (max-width: 1199px) {
+  .apbox { width: auto; }
+  #layoutbox { height: auto; }
+  #layoutbox > div { position: static; width: auto; height: auto; margin-top: -3px; padding-bottom: 12px; }
+  #layoutbox #d10 { width: 80px; }
+  #shbox { height: 520px; }
+  #shbox #s0 { width: 100%; height: 46px; font-size: 20px; line-height: 40px; }
+  #shbox #s1, #shbox #s2, #shbox #s3, #shbox #s4, #shbox #s5 { top: 43px; width: 20%; height: 110px; font-size: 13px; }
+  #shbox #s1 { left: 0; }
+  #shbox #s2 { left: 20%; }
+  #shbox #s3 { left: 40%; }
+  #shbox #s4 { left: 60%; }
+  #shbox #s5 { left: 80%; }
+  #s1 img, #s2 img, #s3 img, #s4 img, #s5 img { width: 92%; height: 60px; }
+  #shbox #b1, #shbox #b2, #shbox #b3, #shbox #b4, #shbox #b5 { top: 150px; width: 100%; height: 300px; }
+  #b1 img, #b2 img, #b3 img, #b4 img, #b5 img { width: 94%; height: 260px; }
+  #shbox #s9 { left: auto; right: 0; top: 447px; width: 64px; height: 70px; }
+  #s9 img, #d10 img { width: 40px; height: 42px; }
+}
+@media (max-width: 860px) {
+  .sub-tabs td, .anchor-table td { font-size: 16px; }
+  .bike-table { width: 100%; }
+  .bike-table td { padding: 6px; }
+  .bike-table td.pic img { width: 100%; height: 110px; }
+  .bike-table td.name { width: auto; font-size: 18px; }
+  .bike-table td.up { width: 46px; }
+  .bike-table td.up img { width: 32px; height: 34px; }
+}

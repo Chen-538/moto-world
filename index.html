@@ -7,6 +7,7 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="css/bootstrap-4.4.1.css" rel="stylesheet" type="text/css">
 <style type="text/css">
 body {
 	background-image: linear-gradient(rgba(10,11,13,.55), rgba(10,11,13,.92)), url(images/bg-index.jpg);
@@ -15,24 +16,21 @@ body {
 <link href="css/style.css" rel="stylesheet" type="text/css">
 </head>
 <body>
-<header class="topbar" id="top">
-  <div class="topbar-inner">
-    <a class="logo" href="index.html">
-      <span class="logo-mark"></span>
-      <span class="logo-text">MOTO WORLD<small>機車圖鑑</small></span>
-    </a>
-    <ul class="menu">
-      <li><a href="index.html" class="active">首頁</a></li>
-      <li><a href="basic.html">1.1 基本功能</a></li>
-      <li><a href="layout.html">2.1 Div圖層切版</a></li>
-      <li><a href="accordion.html">3.1 Accordion</a></li>
-      <li><a href="tabs.html">3.2 Tabs</a></li>
-      <li><a href="effects.html">4.1 行為面板：效果</a></li>
-      <li><a href="showhide.html">4.2 行為面板：顯示隱藏</a></li>
-      <li><a href="carousel.html">5.1 特效功能</a></li>
-    </ul>
-  </div>
-</header>
+<a name="top" id="top"></a>
+<div class="wrap">
+<nav aria-label="Page navigation example">
+  <ul class="pagination">
+    <li class="page-item disabled"> <a class="page-link" href="#" aria-label="Previous"> <span aria-hidden="true">&laquo;</span> <span class="sr-only">Previous</span> </a> </li>
+    <li class="page-item active"><a class="page-link" href="index.html">首頁</a></li>
+    <li class="page-item"><a class="page-link" href="basic.html">1.1 基本功能</a></li>
+    <li class="page-item"><a class="page-link" href="layout.html">2.1 Div圖層切版</a></li>
+    <li class="page-item"><a class="page-link" href="accordion.html">3.1 jQuery UI</a></li>
+    <li class="page-item"><a class="page-link" href="effects.html">4.1 行為面板</a></li>
+    <li class="page-item"><a class="page-link" href="carousel.html">5.1 特效功能</a></li>
+    <li class="page-item"> <a class="page-link" href="basic.html" aria-label="Next"> <span aria-hidden="true">&raquo;</span> <span class="sr-only">Next</span> </a> </li>
+  </ul>
+</nav>
+</div>
 <main>
 <section class="hero">
   <div class="wrap">
@@ -41,15 +39,6 @@ body {
     <div class="music-box">
       <span>背景音樂</span>
       <audio id="bgm" src="music/bgm.mp3" autoplay loop controls></audio>
-    </div>
-    <div class="home-links">
-      <a class="btn ghost" href="basic.html">1.1 基本功能</a>
-      <a class="btn ghost" href="layout.html">2.1 Div圖層切版</a>
-      <a class="btn ghost" href="accordion.html">3.1 Accordion</a>
-      <a class="btn ghost" href="tabs.html">3.2 Tabs</a>
-      <a class="btn ghost" href="effects.html">4.1 行為面板：效果</a>
-      <a class="btn ghost" href="showhide.html">4.2 行為面板：顯示隱藏</a>
-      <a class="btn ghost" href="carousel.html">5.1 特效功能</a>
     </div>
     <div class="who">數位多媒體設計系 一年級 A 班<br>學號：1155448006　姓名：曹原彰</div>
   </div>

@@ -7,6 +7,97 @@
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="css/bootstrap-4.4.1.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+#d0 {
+	position: absolute;
+	left: 0px;
+	top: 0px;
+	width: 1083px;
+	height: 60px;
+	background-color: #FFFFFF;
+}
+#d1 {
+	position: absolute;
+	left: 0px;
+	top: 57px;
+	width: 543px;
+	height: 300px;
+	background-color: #F7C59F;
+}
+#d2 {
+	position: absolute;
+	left: 540px;
+	top: 57px;
+	width: 543px;
+	height: 300px;
+	background-color: #CDE7B0;
+}
+#d3 {
+	position: absolute;
+	left: 0px;
+	top: 354px;
+	width: 363px;
+	height: 300px;
+	background-color: #A9D6E5;
+}
+#d4 {
+	position: absolute;
+	left: 360px;
+	top: 354px;
+	width: 363px;
+	height: 300px;
+	background-color: #F2D0A4;
+}
+#d5 {
+	position: absolute;
+	left: 720px;
+	top: 354px;
+	width: 363px;
+	height: 300px;
+	background-color: #D7C4E8;
+}
+#d6 {
+	position: absolute;
+	left: 0px;
+	top: 651px;
+	width: 273px;
+	height: 300px;
+	background-color: #F4B6B6;
+}
+#d7 {
+	position: absolute;
+	left: 270px;
+	top: 651px;
+	width: 273px;
+	height: 300px;
+	background-color: #B8E0D2;
+}
+#d8 {
+	position: absolute;
+	left: 540px;
+	top: 651px;
+	width: 273px;
+	height: 300px;
+	background-color: #FBE7A1;
+}
+#d9 {
+	position: absolute;
+	left: 810px;
+	top: 651px;
+	width: 273px;
+	height: 300px;
+	background-color: #C9D6F2;
+}
+#d10 {
+	position: absolute;
+	left: 1080px;
+	top: 867px;
+	width: 80px;
+	height: 84px;
+	background-color: #FFFFFF;
+}
+</style>
 <style type="text/css">
 body {
 	background-image: linear-gradient(rgba(10,11,13,.80), rgba(10,11,13,.94)), url(images/bg-layout.jpg);
@@ -15,47 +106,40 @@ body {
 <link href="css/style.css" rel="stylesheet" type="text/css">
 </head>
 <body>
-<header class="topbar" id="top">
-  <div class="topbar-inner">
-    <a class="logo" href="index.html">
-      <span class="logo-mark"></span>
-      <span class="logo-text">MOTO WORLD<small>機車圖鑑</small></span>
-    </a>
-    <ul class="menu">
-      <li><a href="index.html">首頁</a></li>
-      <li><a href="basic.html">1.1 基本功能</a></li>
-      <li><a href="layout.html" class="active">2.1 Div圖層切版</a></li>
-      <li><a href="accordion.html">3.1 Accordion</a></li>
-      <li><a href="tabs.html">3.2 Tabs</a></li>
-      <li><a href="effects.html">4.1 行為面板：效果</a></li>
-      <li><a href="showhide.html">4.2 行為面板：顯示隱藏</a></li>
-      <li><a href="carousel.html">5.1 特效功能</a></li>
-    </ul>
-  </div>
-</header>
-<main class="wrap">
-<div class="page-head">
-  <div class="no">2.1 Div 圖層切版</div>
-  <h1>機車構造</h1>
-  <p>Div 圖層切成 2、3、4 格三排。</p>
+<a name="top" id="top"></a>
+<div class="wrap">
+<nav aria-label="Page navigation example">
+  <ul class="pagination">
+    <li class="page-item"> <a class="page-link" href="basic.html" aria-label="Previous"> <span aria-hidden="true">&laquo;</span> <span class="sr-only">Previous</span> </a> </li>
+    <li class="page-item"><a class="page-link" href="index.html">首頁</a></li>
+    <li class="page-item"><a class="page-link" href="basic.html">1.1 基本功能</a></li>
+    <li class="page-item active"><a class="page-link" href="layout.html">2.1 Div圖層切版</a></li>
+    <li class="page-item"><a class="page-link" href="accordion.html">3.1 jQuery UI</a></li>
+    <li class="page-item"><a class="page-link" href="effects.html">4.1 行為面板</a></li>
+    <li class="page-item"><a class="page-link" href="carousel.html">5.1 特效功能</a></li>
+    <li class="page-item"> <a class="page-link" href="accordion.html" aria-label="Next"> <span aria-hidden="true">&raquo;</span> <span class="sr-only">Next</span> </a> </li>
+  </ul>
+</nav>
 </div>
-<section class="section">
-  <div class="div-row r1">
-    <div class="box"><img src="images/p-engine.jpg" alt="引擎"><div class="t"><h3>引擎</h3></div></div>
-    <div class="box"><img src="images/p-tire.jpg" alt="輪胎"><div class="t"><h3>輪胎</h3></div></div>
-  </div>
-  <div class="div-row r2">
-    <div class="box"><img src="images/p-brake.jpg" alt="碟煞"><div class="t"><h3>碟煞</h3></div></div>
-    <div class="box"><img src="images/p-gauge.jpg" alt="儀表"><div class="t"><h3>儀表</h3></div></div>
-    <div class="box"><img src="images/p-light.jpg" alt="頭燈"><div class="t"><h3>頭燈</h3></div></div>
-  </div>
-  <div class="div-row r3">
-    <div class="box"><img src="images/p-exhaust.jpg" alt="排氣管"><div class="t"><h3>排氣管</h3></div></div>
-    <div class="box"><img src="images/p-chain.jpg" alt="鏈條"><div class="t"><h3>鏈條</h3></div></div>
-    <div class="box"><img src="images/p-helmet.jpg" alt="安全帽"><div class="t"><h3>安全帽</h3></div></div>
-    <div class="box"><img src="images/p-gloves.jpg" alt="手套"><div class="t"><h3>手套</h3></div></div>
-  </div>
-</section>
+<main class="wrap">
+<p class="intro">此網頁包含 音樂、錨點、Div 圖層切版</p>
+<audio class="page-audio" controls>
+  <source src="music/bgm.mp3" type="audio/mp3">
+</audio>
+
+<div id="layoutbox" class="apbox">
+  <div id="d0">Div 圖層切版</div>
+  <div id="d1">引擎<p><img src="images/p-engine.jpg" alt="引擎" width="400" height="210"></p></div>
+  <div id="d2">輪胎<p><img src="images/p-tire.jpg" alt="輪胎" width="400" height="210"></p></div>
+  <div id="d3">碟煞<p><img src="images/p-brake.jpg" alt="碟煞" width="300" height="200"></p></div>
+  <div id="d4">儀表<p><img src="images/p-gauge.jpg" alt="儀表" width="300" height="200"></p></div>
+  <div id="d5">頭燈<p><img src="images/p-light.jpg" alt="頭燈" width="300" height="200"></p></div>
+  <div id="d6">排氣管<p><img src="images/p-exhaust.jpg" alt="排氣管" width="230" height="160"></p></div>
+  <div id="d7">鏈條<p><img src="images/p-chain.jpg" alt="鏈條" width="230" height="160"></p></div>
+  <div id="d8">安全帽<p><img src="images/p-helmet.jpg" alt="安全帽" width="230" height="160"></p></div>
+  <div id="d9">手套<p><img src="images/p-gloves.jpg" alt="手套" width="230" height="160"></p></div>
+  <div id="d10"><a href="#top"><img src="images/top.svg" width="48" height="50" alt="回頁首"></a></div>
+</div>
 </main>
 <footer class="foot">
   <div class="wrap">
