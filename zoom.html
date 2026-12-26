@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5張圖片可以局部放大｜MOTO WORLD 機車圖鑑</title>
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="css/bootstrap-4.4.1.css" rel="stylesheet" type="text/css">
+<style type="text/css">
+#preview {
+    position: relative;
+    width: 1000px;
+    height: 520px;
+}
+#spec-n1 {
+    position: relative;
+    width: 566px;
+    height: 383px;
+    border: 3px solid #000;
+    background: #fff;
+    overflow: hidden;
+    cursor: crosshair;
+}
+#spec-n1 > img { display: block; width: 560px; height: 377px; object-fit: cover; }
+.jqZoomPup {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    border: 1px solid #aaa;
+    background: #FEDE4F;
+    opacity: 0.5;
+    pointer-events: none;
+}
+.zoomdiv {
+    position: absolute;
+    top: 0;
+    left: 590px;
+    width: 400px;
+    height: 400px;
+    border: 3px solid #000;
+    background: #fff;
+    overflow: hidden;
+    display: none;
+}
+.zoomdiv img { position: absolute; max-width: none; object-fit: cover; }
+#spec-n5 {
+    display: flex;
+    align-items: center;
+    width: 566px;
+    margin-top: 12px;
+}
+#spec-n5 .control {
+    width: 34px;
+    height: 70px;
+    line-height: 66px;
+    background: #fff;
+    border: 3px solid #000;
+    color: #000;
+    font-size: 30px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+}
+#spec-list { flex: 1; margin: 0 8px; }
+#spec-list ul { display: flex; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
+#spec-list li { border: 3px solid transparent; cursor: pointer; }
+#spec-list li.on { border-color: #ff6a1a; }
+#spec-list img { display: block; width: 84px; height: 56px; object-fit: cover; }
+#zoom-name { margin: 12px 0 0; font-size: 22px; font-weight: 700; }
+@media (max-width: 1040px) {
+    #preview { width: auto; height: auto; }
+    #spec-n1, #spec-n5 { width: 100%; }
+    #spec-n1 { height: auto; }
+    #spec-n1 > img { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+    .zoomdiv { position: relative; left: 0; width: 100%; height: 240px; margin-top: 12px; }
+    #spec-list img { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+    #spec-list li { width: 19%; }
+}
+</style>
+<style type="text/css">
+body {
+	background-image: linear-gradient(rgba(10,11,13,.80), rgba(10,11,13,.94)), url(images/bg-zoom.jpg);
+}
+</style>
+<link href="css/style.css" rel="stylesheet" type="text/css">
+</head>
+<body>
+<a name="top" id="top"></a>
+<div class="wrap">
+<nav aria-label="Page navigation example">
+  <ul class="pagination">
+    <li class="page-item"> <a class="page-link" href="fade.html" aria-label="Previous"> <span aria-hidden="true">&laquo;</span> <span class="sr-only">Previous</span> </a> </li>
+    <li class="page-item"><a class="page-link" href="index.html">首頁</a></li>
+    <li class="page-item"><a class="page-link" href="basic.html">1.1 基本功能</a></li>
+    <li class="page-item"><a class="page-link" href="layout.html">2.1 Div圖層切版</a></li>
+    <li class="page-item"><a class="page-link" href="accordion.html">3.1 jQuery UI</a></li>
+    <li class="page-item"><a class="page-link" href="effects.html">4.1 行為面板</a></li>
+    <li class="page-item active"><a class="page-link" href="carousel.html">5.1 特效功能</a></li>
+    <li class="page-item disabled"> <a class="page-link" href="#" aria-label="Next"> <span aria-hidden="true">&raquo;</span> <span class="sr-only">Next</span> </a> </li>
+  </ul>
+</nav>
+</div>
+<main class="wrap">
+<p class="intro">此網頁包含 音樂、旋轉木馬圖片播放、圖片漸隱切換、5張圖片可以局部放大</p>
+<audio class="page-audio" controls>
+  <source src="music/bgm.mp3" type="audio/mp3">
+</audio>
+<table class="sub-tabs" border="1">
+  <tbody>
+    <tr>
+      <td><a href="carousel.html">旋轉木馬圖片播放</a></td>
+      <td><a href="fade.html">圖片漸隱切換</a></td>
+      <td class="on"><a href="zoom.html">5張圖片可以局部放大</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<div id="preview">
+  <div class="jqzoom" id="spec-n1"><img src="images/p-brake.jpg" alt="煞車卡鉗" width="560" height="377"><div class="jqZoomPup"></div></div>
+  <div class="zoomdiv"><img src="images/p-brake.jpg" alt="煞車卡鉗"></div>
+  <div id="spec-n5">
+    <div class="control" id="spec-left">&lsaquo;</div>
+    <div id="spec-list">
+      <ul class="list-h">
+        <li class="on"><img src="images/p-brake.jpg" alt="煞車卡鉗" width="96" height="64"></li>
+        <li><img src="images/p-chain.jpg" alt="鏈條" width="96" height="64"></li>
+        <li><img src="images/p-engine.jpg" alt="引擎" width="96" height="64"></li>
+        <li><img src="images/p-gauge.jpg" alt="儀表板" width="96" height="64"></li>
+        <li><img src="images/p-tire.jpg" alt="輪胎" width="96" height="64"></li>
+      </ul>
+    </div>
+    <div class="control" id="spec-right">&rsaquo;</div>
+  </div>
+  <p id="zoom-name">煞車卡鉗</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <small>數媒1A 1155448006 曹原彰｜網頁設計期末作業</small>
+  </div>
+</footer>
+<script src="jQueryAssets/jquery-1.11.1.min.js"></script>
+<script type="text/javascript">
+$(function() {
+	var Z = 2.5;  // 放大倍數
+	var $box = $('#spec-n1'), $pup = $box.find('.jqZoomPup'), $zoom = $('.zoomdiv'), $big = $zoom.find('img');
+	function move(x, y) {
+		$zoom.show();
+		var w = $box.width(), h = $box.height(), off = $box.offset();
+		var pw = $zoom.width() / Z, ph = $zoom.height() / Z;
+		var l = Math.max(0, Math.min(x - off.left - pw / 2, w - pw));
+		var t = Math.max(0, Math.min(y - off.top - ph / 2, h - ph));
+		$pup.css({width: pw, height: ph, left: l, top: t, visibility: 'visible'});
+		$big.css({width: w * Z, height: h * Z, left: -l * Z, top: -t * Z});
+	}
+	function hide() { $pup.css('visibility', 'hidden'); $zoom.hide(); }
+	$box.on('mousemove', function(e) { move(e.pageX, e.pageY); }).on('mouseleave', hide);
+	$box.on('touchstart touchmove', function(e) {
+		var p = e.originalEvent.touches[0];
+		move(p.pageX, p.pageY);
+		e.preventDefault();
+	}).on('touchend', hide);
+
+	var cur = 0, $li = $('#spec-list li');
+	function pick(i) {
+		cur = (i + $li.length) % $li.length;
+		var $img = $li.eq(cur).find('img');
+		$('#spec-n1 > img, .zoomdiv img').attr({src: $img.attr('src'), alt: $img.attr('alt')});
+		$('#zoom-name').text($img.attr('alt'));
+		$li.removeClass('on').eq(cur).addClass('on');
+	}
+	$li.on('mouseenter click', function() { pick($li.index(this)); });
+	$('#spec-left').on('click', function() { pick(cur - 1); });
+	$('#spec-right').on('click', function() { pick(cur + 1); });
+});
+</script>
+</body>
+</html>

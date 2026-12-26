@@ -132,17 +132,17 @@ img { max-width: 100%; display: block; }
 
 
 /* ===== 網頁7：輪播（Dreamweaver Bootstrap Carousel） ===== */
-#carouselExampleIndicators1 { max-width: 1083px; background: #808080; margin-bottom: 40px; }
-#carouselExampleIndicators1 .carousel-item img { width: 800px; max-width: 100%; height: 533px; object-fit: cover; }
-#carouselExampleIndicators1 .carousel-caption { text-shadow: 0 2px 8px rgba(0,0,0,.8); }
-#carouselExampleIndicators1 .carousel-caption h5 { font-size: 30px; font-weight: 700; margin: 0 0 4px; }
-#carouselExampleIndicators1 .carousel-caption p { margin: 0; }
-#carouselExampleIndicators1 .carousel-indicators li { background-color: #ff6a1a; }
+#carouselExampleIndicators1, #carouselExampleIndicators2 { max-width: 1083px; background: #808080; margin-bottom: 40px; }
+#carouselExampleIndicators1 .carousel-item img, #carouselExampleIndicators2 .carousel-item img { width: 800px; max-width: 100%; height: 533px; object-fit: cover; }
+#carouselExampleIndicators1 .carousel-caption, #carouselExampleIndicators2 .carousel-caption { text-shadow: 0 2px 8px rgba(0,0,0,.8); }
+#carouselExampleIndicators1 .carousel-caption h5, #carouselExampleIndicators2 .carousel-caption h5 { font-size: 30px; font-weight: 700; margin: 0 0 4px; }
+#carouselExampleIndicators1 .carousel-caption p, #carouselExampleIndicators2 .carousel-caption p { margin: 0; }
+#carouselExampleIndicators1 .carousel-indicators li, #carouselExampleIndicators2 .carousel-indicators li { background-color: #ff6a1a; }
 
 /* ===== 手機 ===== */
 @media (max-width: 860px) {
-  #carouselExampleIndicators1 .carousel-item img { height: auto; aspect-ratio: 3 / 2; }
-  #carouselExampleIndicators1 .carousel-caption h5 { font-size: 20px; }
+  #carouselExampleIndicators1 .carousel-item img, #carouselExampleIndicators2 .carousel-item img { height: auto; aspect-ratio: 3 / 2; }
+  #carouselExampleIndicators1 .carousel-caption h5, #carouselExampleIndicators2 .carousel-caption h5 { font-size: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -27,12 +27,12 @@ body {
     <li class="page-item"><a class="page-link" href="accordion.html">3.1 jQuery UI</a></li>
     <li class="page-item"><a class="page-link" href="effects.html">4.1 行為面板</a></li>
     <li class="page-item active"><a class="page-link" href="carousel.html">5.1 特效功能</a></li>
-    <li class="page-item disabled"> <a class="page-link" href="#" aria-label="Next"> <span aria-hidden="true">&raquo;</span> <span class="sr-only">Next</span> </a> </li>
+    <li class="page-item"> <a class="page-link" href="fade.html" aria-label="Next"> <span aria-hidden="true">&raquo;</span> <span class="sr-only">Next</span> </a> </li>
   </ul>
 </nav>
 </div>
 <main class="wrap">
-<p class="intro">此網頁包含 音樂、旋轉木馬圖片播放</p>
+<p class="intro">此網頁包含 音樂、旋轉木馬圖片播放、圖片漸隱切換、5張圖片可以局部放大</p>
 <audio class="page-audio" controls>
   <source src="music/bgm.mp3" type="audio/mp3">
 </audio>
@@ -40,11 +40,13 @@ body {
   <tbody>
     <tr>
       <td class="on"><a href="carousel.html">旋轉木馬圖片播放</a></td>
+      <td><a href="fade.html">圖片漸隱切換</a></td>
+      <td><a href="zoom.html">5張圖片可以局部放大</a></td>
     </tr>
   </tbody>
 </table>
 
-<div id="carouselExampleIndicators1" class="carousel slide" data-ride="carousel">
+<div id="carouselExampleIndicators1" class="carousel slide" data-ride="carousel" data-interval="2500">
   <ol class="carousel-indicators">
     <li data-target="#carouselExampleIndicators1" data-slide-to="0" class="active"></li>
     <li data-target="#carouselExampleIndicators1" data-slide-to="1"></li>
