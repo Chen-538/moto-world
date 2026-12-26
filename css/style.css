@@ -79,23 +79,6 @@ img { max-width: 100%; display: block; }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 .foot small { color: #a9a7a2; }
 
-/* ===== 首頁 ===== */
-.hero { min-height: calc(100vh - 60px); display: flex; align-items: center; padding: 60px 0; }
-.hero .eyebrow { font-family: "Oswald", sans-serif; color: #ff6a1a; letter-spacing: 6px; font-size: 16px; }
-.hero h1 { font-size: 88px; line-height: 1.05; margin: 10px 0 20px; font-weight: 900; }
-.hero h1 span { color: #ff6a1a; }
-.hero .who { margin-top: 36px; color: #a9a7a2; font-size: 15px; line-height: 1.9; }
-
-.music-box {
-  display: inline-flex; align-items: center; gap: 12px;
-  padding: 8px 10px 8px 18px;
-  border-radius: 999px;
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-.music-box span { font-size: 14px; color: #a9a7a2; }
-.music-box audio { height: 34px; width: 220px; }
-
 /* ===== 網頁1：表格（6 列 × 3 欄：圖、名稱、回頁首） ===== */
 .bike-table { border: 3px solid #222; border-collapse: collapse; margin: 0 0 40px; color: #1a1a1a; }
 .bike-table td { border: 1px solid rgba(0, 0, 0, 0.25); padding: 12px; }
@@ -130,10 +113,9 @@ img { max-width: 100%; display: block; }
   color: #eceae6;
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
-.ui-accordion .ui-accordion-header .year { font-family: "Oswald", sans-serif; color: #ff6a1a; margin-right: 10px; }
+#Accordion1 h3 a, #Accordion1 h3 a:hover { color: inherit; text-decoration: none; }
 .ui-accordion .ui-accordion-header.ui-state-hover { border-color: #ff6a1a; }
 .ui-accordion .ui-accordion-header.ui-state-active { background: #c94a05; border-color: #c94a05; color: #fff; border-radius: 14px 14px 0 0; }
-.ui-accordion .ui-accordion-header.ui-state-active .year { color: #fff; }
 .ui-accordion .ui-accordion-content { padding: 22px; border-radius: 0 0 14px 14px; }
 .ui-state-active .ui-icon, .ui-button:active .ui-icon { background-image: url(../jQueryAssets/images/ui-icons_ffffff_256x240.png); }
 .ui-accordion-header .ui-icon { background-image: url(../jQueryAssets/images/ui-icons_ffffff_256x240.png); }
@@ -159,8 +141,6 @@ img { max-width: 100%; display: block; }
 
 /* ===== 手機 ===== */
 @media (max-width: 860px) {
-  .hero h1 { font-size: 46px; }
-  .music-box { margin: 14px 0 0; }
   #carouselExampleIndicators1 .carousel-item img { height: auto; aspect-ratio: 3 / 2; }
   #carouselExampleIndicators1 .carousel-caption h5 { font-size: 20px; }
 }
@@ -169,9 +149,9 @@ img { max-width: 100%; display: block; }
   html { scroll-behavior: auto; }
 }
 
-/* Dreamweaver 2021 的 jQuery UI 1.14：三角形圖示和年份之間留空隙 */
-.ui-accordion .ui-accordion-header .ui-icon { margin-right: 10px; vertical-align: -2px; }
-.ui-accordion .ui-accordion-header.ui-accordion-icons { padding-left: 20px; }
+/* 範例同版的 jQuery UI 1.10.4：三角形圖示固定在標題左邊，文字往右讓出位置 */
+.ui-accordion .ui-accordion-header .ui-accordion-header-icon { left: 16px; }
+.ui-accordion .ui-accordion-header.ui-accordion-icons { padding-left: 42px; }
 
 /* 次要說明文字（原本用 CSS 變數 --muted，DW 版改寫成固定色碼） */
 .muted { color: #a9a7a2; }
@@ -212,11 +192,12 @@ main.has-top { padding-bottom: 70vh; }
 
 /* ===== 網頁3、4：照範例每區一行文字＋一張大圖，旁邊放回頁首箭頭 ===== */
 .uibox { position: relative; width: 1160px; margin: 0 0 40px; }
-#Accordion1, #Tabs1 { width: 1080px; }
-.acc-panel p, #Tabs1 .ui-tabs-panel p { margin: 0 0 14px; font-size: 18px; color: #eceae6; }
-.acc-panel img, #Tabs1 .ui-tabs-panel img { display: block; max-width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
-.topbtn { position: absolute; left: 1077px; bottom: 0; width: 80px; height: 84px; background: #fff; border: 3px solid #000; text-align: center; }
-.topbtn img { margin-top: 14px; }
+#Accordion1, #Tabs1 { width: 1160px; }
+#Accordion1 .ui-accordion-content p, #Tabs1 .ui-tabs-panel p { margin: 0 0 14px; font-size: 18px; color: #eceae6; }
+#Accordion1 .ui-accordion-content img, #Tabs1 .ui-tabs-panel img { display: block; max-width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+#i10 { position: absolute; left: 986px; bottom: 0; width: 80px; height: 84px; background: #fff; border: 3px solid #000; text-align: center; }
+#i10 p { margin: 14px 0 0; }
+#Accordion1 .ui-accordion-content p:last-child { margin-bottom: 0; }
 
 /* ===== 網頁5：效果（AP Div 四欄，位置寫在 effects.html 的 <style>） ===== */
 #fxbox > div { font-size: 24px; }
@@ -228,7 +209,7 @@ main.has-top { padding-bottom: 70vh; }
 
 @media (max-width: 1199px) {
   .uibox, #Accordion1, #Tabs1 { width: auto; }
-  .topbtn { position: static; margin: 10px 0 0 auto; }
+  #i10 { position: static; margin: 10px 0 0 auto; }
   #fxbox { display: grid; grid-template-columns: 16% 28% 28% 28%; height: auto; }
   #fxbox > div { position: static; width: auto; height: auto; margin: -3px 0 0 -3px; padding: 6px 2px; font-size: 15px; }
   #n1, #n2, #n3, #n4, #n5, #n6 { padding-top: 20px; font-size: 16px; }

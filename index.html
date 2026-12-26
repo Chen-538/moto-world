@@ -9,6 +9,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <link href="css/bootstrap-4.4.1.css" rel="stylesheet" type="text/css">
 <style type="text/css">
+#j1 {
+    font-size: 30px;
+    position: absolute;
+    top: 40px;
+    left: 20px;
+}
+#j1 p { margin: 0 0 14px; }
+#j1 audio { margin-top: 10px; width: 300px; }
+main.wrap { position: relative; min-height: 420px; min-height: calc(100vh - 162px); }
+@media (max-width: 600px) {
+    #j1 { font-size: 21px; }
+}
+</style>
+<style type="text/css">
 body {
 	background-image: linear-gradient(rgba(10,11,13,.55), rgba(10,11,13,.92)), url(images/bg-index.jpg);
 }
@@ -31,20 +45,15 @@ body {
   </ul>
 </nav>
 </div>
-<main>
-<section class="hero">
-  <div class="wrap">
-    <div class="eyebrow">MOTORCYCLE GUIDE</div>
-    <h1>MOTO WORLD<br><span>機車圖鑑</span></h1>
-    <div class="music-box">
-      <span>背景音樂</span>
-      <audio id="bgm" controls loop>
-        <source src="music/bgm.mp3" type="audio/mp3">
-      </audio>
-    </div>
-    <div class="who">數位多媒體設計系 一年級 A 班<br>學號：1155448006　姓名：曹原彰</div>
-  </div>
-</section>
+<main class="wrap">
+<div id="j1">
+	<p>數位多媒體設計系 1年級 A班</p>
+	<p>1155448006 曹原彰</p>
+	<p>網頁設計期末作業</p>
+	<audio id="bgm" controls loop>
+	  <source src="music/bgm.mp3" type="audio/mp3">
+	</audio>
+</div>
 </main>
 <footer class="foot">
   <div class="wrap">
