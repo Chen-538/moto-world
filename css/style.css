@@ -138,10 +138,6 @@ img { max-width: 100%; display: block; }
 .ui-state-active .ui-icon, .ui-button:active .ui-icon { background-image: url(../jQueryAssets/images/ui-icons_ffffff_256x240.png); }
 .ui-accordion-header .ui-icon { background-image: url(../jQueryAssets/images/ui-icons_ffffff_256x240.png); }
 
-.media { display: flex; gap: 24px; align-items: flex-start; }
-.media img { width: 42%; height: 280px; object-fit: cover; border-radius: 10px; flex-shrink: 0; }
-.media .t h3 { margin: 0 0 8px; font-size: 22px; }
-.media .t p { margin: 0 0 10px; color: #cfccc6; }
 
 .ui-tabs { padding: 0; border-radius: 14px; overflow: hidden; }
 .ui-tabs .ui-tabs-nav { background: #101216; border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); border-radius: 0; padding: 10px 10px 0; }
@@ -152,35 +148,10 @@ img { max-width: 100%; display: block; }
 .ui-tabs .ui-tabs-nav li.ui-tabs-active .ui-tabs-anchor { color: #ff6a1a; }
 .ui-tabs .ui-tabs-panel { padding: 26px; }
 
-/* ===== 網頁5：效果 ===== */
-.fx-row {
-  display: grid;
-  grid-template-columns: 0.7fr 1.6fr 0.7fr;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-.fx-row > div { background: rgba(20, 22, 27, 0.86); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 14px; padding: 20px; }
-.fx-left h3 { margin: 0; font-size: 22px; font-family: "Oswald", "Noto Sans TC", sans-serif; letter-spacing: 1px; }
-.fx-left h3 small { font-family: "Noto Sans TC", sans-serif; font-size: 15px; color: #a9a7a2; margin-left: 6px; letter-spacing: 0; }
-.fx-left { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 12px; }
-.fx-left .btn, .fx-right .btn { min-width: 110px; }
-.fx-mid { display: flex; flex-direction: column; justify-content: center; gap: 12px; min-height: 240px; }
-.fx-mid img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; }
-.fx-note {
-  padding: 10px 14px;
-  border-radius: 10px;
-  background-color: rgba(12, 13, 16, 0.92);
-  border: 1px solid #ff6a1a;
-  color: #eceae6;
-  font-size: 15px;
-  text-align: center;
-  visibility: hidden;   /* 由 MM_showHideLayers 切換 */
-}
-.fx-right { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; text-align: center; }
 
 /* ===== 網頁7：輪播（Dreamweaver Bootstrap Carousel） ===== */
-#carouselExampleIndicators1 { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); background: #000; }
-#carouselExampleIndicators1 .carousel-item img { width: 100%; height: 600px; object-fit: cover; }
+#carouselExampleIndicators1 { max-width: 1083px; background: #808080; margin-bottom: 40px; }
+#carouselExampleIndicators1 .carousel-item img { width: 800px; max-width: 100%; height: 533px; object-fit: cover; }
 #carouselExampleIndicators1 .carousel-caption { text-shadow: 0 2px 8px rgba(0,0,0,.8); }
 #carouselExampleIndicators1 .carousel-caption h5 { font-size: 30px; font-weight: 700; margin: 0 0 4px; }
 #carouselExampleIndicators1 .carousel-caption p { margin: 0; }
@@ -189,11 +160,8 @@ img { max-width: 100%; display: block; }
 /* ===== 手機 ===== */
 @media (max-width: 860px) {
   .hero h1 { font-size: 46px; }
-  .media { flex-direction: column; }
-  .media img { width: 100%; height: 220px; }
-  .fx-row { grid-template-columns: 1fr; }
   .music-box { margin: 14px 0 0; }
-  #carouselExampleIndicators1 .carousel-item img { height: 280px; }
+  #carouselExampleIndicators1 .carousel-item img { height: auto; aspect-ratio: 3 / 2; }
   #carouselExampleIndicators1 .carousel-caption h5 { font-size: 20px; }
 }
 
@@ -208,17 +176,6 @@ img { max-width: 100%; display: block; }
 /* 次要說明文字（原本用 CSS 變數 --muted，DW 版改寫成固定色碼） */
 .muted { color: #a9a7a2; }
 
-/* Accordion 內容區：Dreamweaver 規定區塊裡不能再包 div / h3，所以圖文改用 grid 排 */
-.acc-panel { display: grid; grid-template-columns: 42% 1fr; grid-template-rows: auto auto 1fr; column-gap: 24px; align-items: start; }
-.acc-panel img { grid-row: 1 / 4; width: 100%; height: 280px; object-fit: cover; border-radius: 10px; }
-.acc-panel h4 { margin: 0 0 8px; font-size: 22px; }
-.acc-panel p { margin: 0 0 10px; color: #cfccc6; }
-.acc-panel p.muted { color: #a9a7a2; }
-@media (max-width: 860px) {
-  .acc-panel { grid-template-columns: 1fr; grid-template-rows: none; }
-  .acc-panel img { grid-row: auto; height: 220px; margin-bottom: 14px; }
-}
-.media .t p.muted { color: #a9a7a2; }
 
 /* Div 圖層在窄螢幕：切版頁改成上下排；顯示隱藏頁縮小尺寸，大圖仍疊在同一個位置 */
 @media (max-width: 1199px) {
@@ -248,4 +205,36 @@ img { max-width: 100%; display: block; }
   .bike-table td.name { width: auto; font-size: 18px; }
   .bike-table td.up { width: 46px; }
   .bike-table td.up img { width: 32px; height: 34px; }
+}
+
+/* 有錨點的頁面：底下留一段空白，才能往下捲再按箭頭回到頁首 */
+main.has-top { padding-bottom: 70vh; }
+
+/* ===== 網頁3、4：照範例每區一行文字＋一張大圖，旁邊放回頁首箭頭 ===== */
+.uibox { position: relative; width: 1160px; margin: 0 0 40px; }
+#Accordion1, #Tabs1 { width: 1080px; }
+.acc-panel p, #Tabs1 .ui-tabs-panel p { margin: 0 0 14px; font-size: 18px; color: #eceae6; }
+.acc-panel img, #Tabs1 .ui-tabs-panel img { display: block; max-width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+.topbtn { position: absolute; left: 1077px; bottom: 0; width: 80px; height: 84px; background: #fff; border: 3px solid #000; text-align: center; }
+.topbtn img { margin-top: 14px; }
+
+/* ===== 網頁5：效果（AP Div 四欄，位置寫在 effects.html 的 <style>） ===== */
+#fxbox > div { font-size: 24px; }
+#f0, #f1, #f2, #f3 { padding-top: 0; line-height: 50px; }
+#n1, #n2, #n3, #n4, #n5, #n6 { padding-top: 70px; font-family: "Oswald", "Noto Sans TC", sans-serif; font-size: 30px; line-height: 1.2; }
+#fxbox small { font-family: "Noto Sans TC", sans-serif; font-size: 18px; }
+#fxbox p { margin: 12px 0 0; }
+#f9 img { margin-top: 6px; }
+
+@media (max-width: 1199px) {
+  .uibox, #Accordion1, #Tabs1 { width: auto; }
+  .topbtn { position: static; margin: 10px 0 0 auto; }
+  #fxbox { display: grid; grid-template-columns: 16% 28% 28% 28%; height: auto; }
+  #fxbox > div { position: static; width: auto; height: auto; margin: -3px 0 0 -3px; padding: 6px 2px; font-size: 15px; }
+  #n1, #n2, #n3, #n4, #n5, #n6 { padding-top: 20px; font-size: 16px; }
+  #fxbox small { font-size: 12px; }
+  #fxbox p { margin: 0; }
+  #fxbox img { width: 94%; height: auto; aspect-ratio: 3 / 2; }
+  #fxbox #f9 { grid-column: 4; justify-self: end; width: 64px; height: 70px; margin-top: 10px; }
+  #f9 img { width: 40px; height: 42px; }
 }

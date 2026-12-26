@@ -38,7 +38,9 @@ body {
     <h1>MOTO WORLD<br><span>機車圖鑑</span></h1>
     <div class="music-box">
       <span>背景音樂</span>
-      <audio id="bgm" src="music/bgm.mp3" autoplay loop controls></audio>
+      <audio id="bgm" controls loop>
+        <source src="music/bgm.mp3" type="audio/mp3">
+      </audio>
     </div>
     <div class="who">數位多媒體設計系 一年級 A 班<br>學號：1155448006　姓名：曹原彰</div>
   </div>
@@ -49,21 +51,5 @@ body {
     <small>數媒1A 1155448006 曹原彰｜網頁設計期末作業</small>
   </div>
 </footer>
-<script>
-// 瀏覽器會擋自動播放：第一次點擊頁面時再開始播放背景音樂
-(function () {
-  var bgm = document.getElementById('bgm');
-  bgm.volume = 0.5;
-  var p = bgm.play();
-  if (p && p.catch) {
-    p.catch(function () {
-      document.addEventListener('click', function start() {
-        bgm.play();
-        document.removeEventListener('click', start);
-      });
-    });
-  }
-})();
-</script>
 </body>
 </html>
